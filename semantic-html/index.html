@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help Desk — Мои обращения</title>
+</head>
+<body>
+  <a href="#main-content">Перейти к основному содержимому</a>
+  <header>
+    <p><strong>Help Desk</strong></p>
+  </header>
+  <nav aria-label="Основная навигация">
+    <ul>
+      <li><a href="index.html">Обращения</a></li>
+      <li><a href="create-ticket.html">Создать обращение</a></li>
+    </ul>
+  </nav>
+  <main id="main-content" tabindex="-1">
+    <h1>Мои обращения</h1>
+    <nav aria-label="Разделы страницы">
+      <ul>
+        <li><a href="#open-tickets">Открытые обращения</a></li>
+        <li><a href="#ticket-search">Поиск обращения</a></li>
+        <li><a href="#status-history">История статусов</a></li>
+        <li><a href="#help">Справка</a></li>
+        <li><a href="#faq">Вопросы и ответы</a></li>
+      </ul>
+    </nav>
+    <section id="open-tickets" aria-labelledby="open-tickets-heading">
+      <h2 id="open-tickets-heading">Открытые обращения</h2>
+      <article>
+        <h3>Не открывается личный кабинет</h3>
+        <p><strong>Статус:</strong> В работе</p>
+        <p>После входа отображается пустая страница.</p>
+        <a href="ticket-101.html">Открыть обращение №101</a>
+      </article>
+      <article>
+        <h3>Не приходит письмо для сброса пароля</h3>
+        <p><strong>Статус:</strong> Новое</p>
+        <p>Письмо со ссылкой не появляется во входящих и в спаме.</p>
+        <a href="ticket-102.html">Открыть обращение №102</a>
+      </article>
+      <article>
+        <h3>Ошибка при установке редактора кода</h3>
+        <p><strong>Статус:</strong> Ожидает ответа</p>
+        <p>Установщик останавливается на проверке подписи.</p>
+        <a href="ticket-103.html">Открыть обращение №103</a>
+      </article>
+    </section>
+    <section id="ticket-search" aria-labelledby="search-heading">
+      <h2 id="search-heading">Поиск обращения</h2>
+      <search>
+        <form action="index.html" method="get">
+          <div>
+            <label for="ticket-number">Номер обращения</label>
+            <input id="ticket-number" name="ticketNumber" type="search">
+          </div>
+          <button type="submit">Найти обращение</button>
+        </form>
+      </search>
+      <p>
+        <img src="assets/images/help-desk.svg" alt="" width="160" height="96">
+      </p>
+    </section>
+    <section id="status-history" aria-labelledby="status-history-heading">
+      <h2 id="status-history-heading">История статусов</h2>
+      <table>
+        <caption>Последние изменения статусов обращений</caption>
+        <thead>
+          <tr>
+            <th scope="col">Номер</th>
+            <th scope="col">Дата</th>
+            <th scope="col">Статус</th>
+            <th scope="col">Комментарий</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">101</th>
+            <td>10.10.2026</td>
+            <td>Новое</td>
+            <td>Обращение зарегистрировано</td>
+          </tr>
+          <tr>
+            <th scope="row">101</th>
+            <td>11.10.2026</td>
+            <td>В работе</td>
+            <td>Назначен специалист</td>
+          </tr>
+          <tr>
+            <th scope="row">102</th>
+            <td>12.10.2026</td>
+            <td>Новое</td>
+            <td>Ожидает первичной проверки</td>
+          </tr>
+          <tr>
+            <th scope="row">103</th>
+            <td>13.10.2026</td>
+            <td>Ожидает ответа</td>
+            <td>Запрошены данные об установщике</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section id="help" aria-labelledby="help-heading">
+      <h2 id="help-heading">Справка</h2>
+      <p>Сейчас открыто 3 обращения: одно в работе, одно новое и одно ожидает ответа.</p>
+      <p>Перед созданием нового обращения проверьте, нет ли похожего в списке.</p>
+      <p><a href="create-ticket.html">Перейти к созданию обращения</a></p>
+    </section>
+    <section id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Вопросы и ответы</h2>
+      <details>
+        <summary>Как узнать номер обращения?</summary>
+        <p>Номер указан в ссылке карточки, например «Открыть обращение №101».</p>
+      </details>
+      <details>
+        <summary>Что означает статус «В работе»?</summary>
+        <p>Специалист уже принял обращение и выполняет проверку.</p>
+      </details>
+      <details>
+        <summary>Можно ли изменить приоритет после отправки?</summary>
+        <p>Да. Напишите новый приоритет в комментарии к существующему обращению.</p>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <p>Учебный проект Help Desk</p>
+  </footer>
+</body>
+</html>
