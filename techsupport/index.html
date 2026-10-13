@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TechSupport — обращения в поддержку</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+    <div class="page">
+      <div class="shell">
+        <aside class="sidebar">
+          <a class="brand" href="index.html">
+            <svg class="brand__mark" viewBox="0 0 28 24" aria-hidden="true">
+              <path
+                d="M6 8 a8 8 0 0 1 16 0 v6 a2.5 2.5 0 0 1 -2.5 2.5 h-1.5 v-7.5 h1.5 M6 8 v6 a2.5 2.5 0 0 0 2.5 2.5 h1.5 v-7.5 h-1.5 M14 18 q3.2 4 8 0"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>TechSupport</span>
+          </a>
+
+          <nav class="nav" aria-label="Разделы сервиса">
+            <ul class="nav__list">
+              <li>
+                <a class="nav__link" href="index.html" aria-current="page">
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M1 7 L8 1 L15 7 M3 6 V15 H7 V10 H10 V15 H14 V6" />
+                  </svg>
+                  Главная
+                </a>
+              </li>
+              <li>
+                <a class="nav__link" href="../semantic-html/index.html">
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <rect x="2" y="1" width="12" height="15" rx="2" />
+                    <path d="M5 5 H11 M5 8 H11 M5 11 H9" />
+                  </svg>
+                  Мои обращения
+                  <span class="nav__count">3</span>
+                </a>
+              </li>
+              <li>
+                <a class="nav__link" href="#support-card">
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M2 3 Q5 0 8 3 Q11 0 14 3 V15 Q11 12 8 15 Q5 12 2 15 Z" />
+                    <path d="M8 3 V15" />
+                  </svg>
+                  База знаний
+                </a>
+              </li>
+              <li>
+                <a class="nav__link" href="../semantic-html/index.html#faq">
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <circle cx="8" cy="8" r="7" />
+                    <path d="M6 6 Q6 3 8 3 Q11 3 10 6 L8 8 V10 M8 12.2 V13" />
+                  </svg>
+                  Частые вопросы
+                </a>
+              </li>
+              <li>
+                <a class="nav__link" href="#profile">
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <circle cx="8" cy="8" r="2.2" />
+                    <path
+                      d="M8 1.2 V2.6 M8 13.4 V14.8 M1.2 8 H2.6 M13.4 8 H14.8 M3.2 3.2 L4.2 4.2 M11.8 11.8 L12.8 12.8 M12.8 3.2 L11.8 4.2 M4.2 11.8 L3.2 12.8"
+                    />
+                    <circle cx="8" cy="8" r="5.2" />
+                  </svg>
+                  Настройки
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <section class="support" id="support-card" aria-labelledby="support-title">
+            <svg class="support__mark" viewBox="0 0 28 24" aria-hidden="true">
+              <path
+                d="M6 8 a8 8 0 0 1 16 0 v6 a2.5 2.5 0 0 1 -2.5 2.5 h-1.5 v-7.5 h1.5 M6 8 v6 a2.5 2.5 0 0 0 2.5 2.5 h1.5 v-7.5 h-1.5 M14 18 q3.2 4 8 0"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            <h2 class="support__title" id="support-title">Нужна помощь?</h2>
+            <p class="support__text">Мы на связи 24/7</p>
+            <a class="support__button" href="../semantic-html/create-ticket.html">Написать в поддержку</a>
+          </section>
+          <p class="sidebar__version">v1.2.0</p>
+        </aside>
+
+        <div class="workspace">
+          <header class="topbar">
+            <search>
+              <form class="search" action="index.html" method="get">
+                <label class="visually-hidden" for="ticket-search">Поиск по обращениям</label>
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <circle cx="7" cy="7" r="4.5" />
+                  <path d="M10.5 10.5 L14 14" />
+                </svg>
+                <input
+                  id="ticket-search"
+                  name="q"
+                  type="search"
+                  placeholder="Поиск по обращениям, темам, ID..."
+                />
+                <kbd>⌘ K</kbd>
+              </form>
+            </search>
+
+            <div class="topbar__tools">
+              <button class="icon-button" type="button" aria-label="Уведомления">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M3 6.5 a5 5 0 0 1 10 0 V11 l1.5 1.5 h-13 L3 11 Z" />
+                </svg>
+                <span class="icon-button__dot" aria-hidden="true"></span>
+              </button>
+              <button class="profile" id="profile" type="button">
+                <span class="profile__avatar" aria-hidden="true">
+                  <svg viewBox="0 0 30 30">
+                    <circle cx="15" cy="11" r="5" fill="#D4B39A" />
+                    <path d="M6 24 q2 -8 9 -8 q8 0 10 8" fill="#9CBCD6" />
+                  </svg>
+                </span>
+                <span class="profile__name">Анна Петрова</span>
+                <svg class="profile__chevron" viewBox="0 0 12 8" aria-hidden="true">
+                  <path d="M1 1.5 L6 6 L11 1.5" />
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <main id="main-content">
+            <div class="page-head">
+              <div class="page-head__text">
+                <h1 class="page-title">Обращения в поддержку</h1>
+                <p class="page-lead">
+                  Здесь вы можете отслеживать статус своих обращений и создавать новые.
+                </p>
+              </div>
+              <a class="create" href="../semantic-html/create-ticket.html">
+                <svg viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M6 1 V11 M1 6 H11" />
+                </svg>
+                Создать обращение
+              </a>
+            </div>
+
+            <div class="toolbar">
+              <div class="filters" role="group" aria-label="Фильтры обращений">
+                <button class="filter" type="button" aria-pressed="true">Все</button>
+                <button class="filter" type="button" aria-pressed="false">
+                  Открытые <span class="filter__count">3</span>
+                </button>
+                <button class="filter" type="button" aria-pressed="false">
+                  В работе <span class="filter__count">2</span>
+                </button>
+                <button class="filter" type="button" aria-pressed="false">Решённые</button>
+                <button class="filter" type="button" aria-pressed="false">Закрытые</button>
+              </div>
+              <label class="sort">
+                <span class="visually-hidden">Сортировка обращений</span>
+                <select name="sort">
+                  <option>Сначала новые</option>
+                  <option>Сначала старые</option>
+                  <option>По приоритету</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="tickets">
+              <article class="ticket">
+                <div class="ticket__icon ticket__icon--blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="1" y="2" width="22" height="15" rx="2" />
+                    <path d="M8 21 H16 M12 17 V21" />
+                  </svg>
+                </div>
+                <div class="ticket__body">
+                  <h2 class="ticket__title">
+                    <a href="../semantic-html/index.html">Проблема с доступом к системе</a>
+                  </h2>
+                  <p class="ticket__text">
+                    Не могу войти в систему, появляется ошибка 500. Проверьте, пожалуйста, доступ к серверу и логин.
+                  </p>
+                  <p class="ticket__meta">#4521 • Высокий приоритет</p>
+                </div>
+                <p class="badge badge--progress">В работе</p>
+                <p class="ticket__when">
+                  <time datetime="2025-04-12T14:32">12 апр. 2025</time>
+                  <span>14:32</span>
+                </p>
+                <span class="ticket__chevron" aria-hidden="true">
+                  <svg viewBox="0 0 8 12"><path d="M1 1 L6 6 L1 11" /></svg>
+                </span>
+              </article>
+
+              <article class="ticket">
+                <div class="ticket__icon ticket__icon--green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M3 3 H14 L20 9 V22 H3 Z" />
+                    <path d="M14 3 V9 H20 M7 13 H16 M7 17 H16" />
+                  </svg>
+                </div>
+                <div class="ticket__body">
+                  <h2 class="ticket__title">
+                    <a href="../semantic-html/index.html">Запрос на изменение данных</a>
+                  </h2>
+                  <p class="ticket__text">Прошу обновить контактные данные в профиле организации.</p>
+                  <p class="ticket__meta">#4518 • Средний приоритет</p>
+                </div>
+                <p class="badge badge--open">Открыто</p>
+                <p class="ticket__when">
+                  <time datetime="2025-04-11T09:17">11 апр. 2025</time>
+                  <span>09:17</span>
+                </p>
+                <span class="ticket__chevron" aria-hidden="true">
+                  <svg viewBox="0 0 8 12"><path d="M1 1 L6 6 L1 11" /></svg>
+                </span>
+              </article>
+
+              <article class="ticket">
+                <div class="ticket__icon ticket__icon--purple" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                      d="M12 2 V5 M12 19 V22 M2 12 H5 M19 12 H22 M4.9 4.9 L7 7 M17 17 L19.1 19.1 M19.1 4.9 L17 7 M7 17 L4.9 19.1"
+                    />
+                    <circle cx="12" cy="12" r="8" />
+                  </svg>
+                </div>
+                <div class="ticket__body">
+                  <h2 class="ticket__title">
+                    <a href="../semantic-html/index.html">Проблема с настройками уведомлений</a>
+                  </h2>
+                  <p class="ticket__text">Не приходят уведомления на email. Проверил настройки — всё верно.</p>
+                  <p class="ticket__meta">#4516 • Средний приоритет</p>
+                </div>
+                <p class="badge badge--progress">В работе</p>
+                <p class="ticket__when">
+                  <time datetime="2025-04-10T16:45">10 апр. 2025</time>
+                  <span>16:45</span>
+                </p>
+                <span class="ticket__chevron" aria-hidden="true">
+                  <svg viewBox="0 0 8 12"><path d="M1 1 L6 6 L1 11" /></svg>
+                </span>
+              </article>
+
+              <article class="ticket">
+                <div class="ticket__icon ticket__icon--green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M7 12 L10.5 15.5 L17 8" />
+                  </svg>
+                </div>
+                <div class="ticket__body">
+                  <h2 class="ticket__title">
+                    <a href="../semantic-html/index.html">Запрос на консультацию</a>
+                  </h2>
+                  <p class="ticket__text">Нужна консультация по возможностям API. Есть несколько вопросов по интеграции.</p>
+                  <p class="ticket__meta">#4509 • Низкий приоритет</p>
+                </div>
+                <p class="badge badge--open">Решено</p>
+                <p class="ticket__when">
+                  <time datetime="2025-04-08T11:20">8 апр. 2025</time>
+                  <span>11:20</span>
+                </p>
+                <span class="ticket__chevron" aria-hidden="true">
+                  <svg viewBox="0 0 8 12"><path d="M1 1 L6 6 L1 11" /></svg>
+                </span>
+              </article>
+
+              <article class="ticket">
+                <div class="ticket__icon ticket__icon--red" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 2 L22 20 H2 Z" />
+                    <path d="M12 9 V14 M12 17.5 V18" />
+                  </svg>
+                </div>
+                <div class="ticket__body">
+                  <h2 class="ticket__title">
+                    <a href="../semantic-html/index.html">Ошибка в отчёте</a>
+                  </h2>
+                  <p class="ticket__text">В отчёте некорректно отображаются данные за март. Прошу исправить.</p>
+                  <p class="ticket__meta">#4503 • Средний приоритет</p>
+                </div>
+                <p class="badge badge--closed">Закрыто</p>
+                <p class="ticket__when">
+                  <time datetime="2025-04-05T13:05">5 апр. 2025</time>
+                  <span>13:05</span>
+                </p>
+                <span class="ticket__chevron" aria-hidden="true">
+                  <svg viewBox="0 0 8 12"><path d="M1 1 L6 6 L1 11" /></svg>
+                </span>
+              </article>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
