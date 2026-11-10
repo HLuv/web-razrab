@@ -1,0 +1,250 @@
+/* ATLAS UI Kit — 3 уровня: primitive → semantic → component. */
+:root {
+  /* 1. Примитивы: значения без привязки к интерфейсной роли. */
+  --base-blue-300: #8ebcff;
+  --base-blue-500: #2f73d0;
+  --base-blue-600: #245fae;
+  --base-blue-650: #174a94;
+  --base-blue-700: #1853a4;
+  --base-blue-800: #113c79;
+  --base-blue-900: #0e3264;
+
+  --base-slate-50: #f6f8fc;
+  --base-slate-100: #eef3f9;
+  --base-slate-150: #e4ebf3;
+  --base-slate-250: #d5e0ea;
+  --base-slate-200: #d9e2eb;
+  --base-slate-400: #c9d3de;
+  --base-slate-500: #76859a;
+  --base-slate-600: #546376;
+  --base-slate-950: #142338;
+  --base-white: #fff;
+
+  --base-ink-650: #38506e;
+  --base-ink-680: #3d5166;
+  --base-ink-700: #3d5270;
+  --base-ink-750: #2e425c;
+  --base-ink-800: #243447;
+  --base-ink-850: #243246;
+  --base-ink-900: #192536;
+  --base-ink-950: #101923;
+  --base-mist-50: #eef4fa;
+  --base-mist-300: #c5d4e4;
+  --base-mist-400: #a1b2c4;
+  --base-mist-500: #a9bcce;
+
+  --base-info-50: #eaf6ff;
+  --base-info-200: #d7efff;
+  --base-info-700: #155e8a;
+  --base-info-950: #123049;
+  --base-success-50: #ecf9f1;
+  --base-success-200: #c8f5d8;
+  --base-success-700: #18724d;
+  --base-success-950: #123528;
+  --base-error-50: #fff1f2;
+  --base-error-200: #ffd4da;
+  --base-error-700: #a12735;
+  --base-error-950: #3c1c24;
+  --base-warning-50: #fff6e5;
+  --base-warning-200: #ffe3b8;
+  --base-warning-700: #8a4b00;
+  --base-warning-950: #3a2a10;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  --font-family-body: "Segoe UI", "Noto Sans", Arial, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-display: clamp(1.85rem, 1rem + 2.6vw, 3.5rem);
+  --line-height-tight: 1.2;
+  --line-height-body: 1.55;
+  --font-weight-normal: 400;
+  --font-weight-medium: 600;
+  --font-weight-bold: 750;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.125rem;
+
+  /* 2. Семантические токены — светлая тема (значение по умолчанию). */
+  --color-page: var(--base-slate-50);
+  --color-surface: var(--base-white);
+  --color-surface-subtle: var(--base-slate-100);
+  --color-surface-hover: var(--base-slate-150);
+  --color-surface-active: var(--base-slate-250);
+  --color-text: var(--base-slate-950);
+  --color-text-muted: var(--base-slate-600);
+  --color-border: var(--base-slate-200);
+  --color-border-control: var(--base-slate-500);
+  --color-primary: var(--base-blue-700);
+  --color-primary-hover: var(--base-blue-800);
+  --color-primary-active: var(--base-blue-900);
+  --color-on-primary: var(--base-white);
+  --color-focus-ring: var(--base-blue-650);
+  --color-info: var(--base-info-700);
+  --color-info-bg: var(--base-info-50);
+  --color-success: var(--base-success-700);
+  --color-success-bg: var(--base-success-50);
+  --color-error: var(--base-error-700);
+  --color-error-bg: var(--base-error-50);
+  --color-warning: var(--base-warning-700);
+  --color-warning-bg: var(--base-warning-50);
+  --color-link: var(--base-blue-700);
+  --color-disabled-bg: var(--base-slate-150);
+  --color-disabled-text: var(--base-slate-600);
+  --color-disabled-border: var(--base-slate-400);
+  --shadow-surface: 0 10px 35px rgba(11, 32, 57, 0.055);
+  color-scheme: light;
+
+  /* 3. Токены компонентов — связывают семантику с элементами. */
+  --button-height: 2.75rem;
+  --button-padding-inline: var(--space-5);
+  --button-radius: var(--radius-sm);
+  --button-font-size: var(--font-size-base);
+  --button-font-weight: var(--font-weight-medium);
+  --button-bg-primary: var(--color-primary);
+  --button-bg-primary-hover: var(--color-primary-hover);
+  --button-bg-primary-active: var(--color-primary-active);
+  --button-text-primary: var(--color-on-primary);
+  --button-border-primary: transparent;
+  --button-bg-secondary: var(--color-surface-subtle);
+  --button-bg-secondary-hover: var(--color-surface-hover);
+  --button-bg-secondary-active: var(--color-surface-active);
+  --button-text-secondary: var(--color-text);
+  --button-border-secondary: var(--color-border-control);
+  --button-bg-ghost: transparent;
+  --button-bg-ghost-hover: var(--color-surface-hover);
+  --button-bg-ghost-active: var(--color-surface-active);
+  --button-text-ghost: var(--color-text);
+  --button-border-ghost: transparent;
+  --button-bg-disabled: var(--color-disabled-bg);
+  --button-text-disabled: var(--color-disabled-text);
+  --button-border-disabled: var(--color-disabled-border);
+
+  --control-height: 2.75rem;
+  --control-padding-inline: var(--space-4);
+  --control-radius: var(--radius-sm);
+  --control-font-size: var(--font-size-base);
+  --control-bg: var(--color-surface);
+  --control-text: var(--color-text);
+  --control-border: var(--color-border-control);
+  --control-placeholder: var(--color-text-muted);
+  --control-bg-disabled: var(--color-disabled-bg);
+  --control-text-disabled: var(--color-disabled-text);
+  --control-border-disabled: var(--color-disabled-border);
+  --control-bg-invalid: var(--color-error-bg);
+  --control-border-invalid: var(--color-error);
+
+  --component-gap: var(--space-3);
+  --alert-padding: var(--space-4);
+  --alert-radius: var(--radius-md);
+  --alert-gap: var(--space-3);
+  --alert-symbol-size: 1.75rem;
+  --alert-info-bg: var(--color-info-bg);
+  --alert-info-fg: var(--color-info);
+  --alert-info-border: var(--color-info);
+  --alert-success-bg: var(--color-success-bg);
+  --alert-success-fg: var(--color-success);
+  --alert-success-border: var(--color-success);
+  --alert-error-bg: var(--color-error-bg);
+  --alert-error-fg: var(--color-error);
+  --alert-error-border: var(--color-error);
+  --alert-warning-bg: var(--color-warning-bg);
+  --alert-warning-fg: var(--color-warning);
+  --alert-warning-border: var(--color-warning);
+}
+
+/* Принудительная светлая тема: цвета уже заданы в :root, здесь фиксируется color-scheme. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Автоматическая тёмная тема — только когда пользователь не выбрал тему вручную. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --color-page: var(--base-ink-950);
+    --color-surface: var(--base-ink-900);
+    --color-surface-subtle: var(--base-ink-800);
+    --color-surface-hover: var(--base-ink-750);
+    --color-surface-active: var(--base-ink-650);
+    --color-text: var(--base-mist-50);
+    --color-text-muted: var(--base-mist-300);
+    --color-border: var(--base-ink-700);
+    --color-border-control: var(--base-mist-400);
+    --color-primary: var(--base-blue-700);
+    --color-primary-hover: var(--base-blue-500);
+    --color-primary-active: var(--base-blue-600);
+    --color-on-primary: var(--base-white);
+    --color-focus-ring: var(--base-blue-300);
+    --color-info: var(--base-info-200);
+    --color-info-bg: var(--base-info-950);
+    --color-success: var(--base-success-200);
+    --color-success-bg: var(--base-success-950);
+    --color-error: var(--base-error-200);
+    --color-error-bg: var(--base-error-950);
+    --color-warning: var(--base-warning-200);
+    --color-warning-bg: var(--base-warning-950);
+    --color-link: var(--base-blue-300);
+    --color-disabled-bg: var(--base-ink-850);
+    --color-disabled-text: var(--base-mist-500);
+    --color-disabled-border: var(--base-ink-680);
+    --shadow-surface: 0 12px 32px rgb(0 0 0 / 0.35);
+  }
+}
+
+/* Принудительная тёмная тема — не зависит от настроек ОС. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-page: var(--base-ink-950);
+  --color-surface: var(--base-ink-900);
+  --color-surface-subtle: var(--base-ink-800);
+  --color-surface-hover: var(--base-ink-750);
+  --color-surface-active: var(--base-ink-650);
+  --color-text: var(--base-mist-50);
+  --color-text-muted: var(--base-mist-300);
+  --color-border: var(--base-ink-700);
+  --color-border-control: var(--base-mist-400);
+  --color-primary: var(--base-blue-700);
+  --color-primary-hover: var(--base-blue-500);
+  --color-primary-active: var(--base-blue-600);
+  --color-on-primary: var(--base-white);
+  --color-focus-ring: var(--base-blue-300);
+  --color-info: var(--base-info-200);
+  --color-info-bg: var(--base-info-950);
+  --color-success: var(--base-success-200);
+  --color-success-bg: var(--base-success-950);
+  --color-error: var(--base-error-200);
+  --color-error-bg: var(--base-error-950);
+  --color-warning: var(--base-warning-200);
+  --color-warning-bg: var(--base-warning-950);
+  --color-link: var(--base-blue-300);
+  --color-disabled-bg: var(--base-ink-850);
+  --color-disabled-text: var(--base-mist-500);
+  --color-disabled-border: var(--base-ink-680);
+  --shadow-surface: 0 12px 32px rgb(0 0 0 / 0.35);
+}
+
+/* Компактная плотность меняет только геометрию компонентов, не цвета. */
+:root[data-density="compact"] {
+  --button-height: 2.25rem;
+  --control-height: 2.25rem;
+  --button-padding-inline: var(--space-3);
+  --control-padding-inline: var(--space-3);
+  --component-gap: var(--space-2);
+  --alert-padding: var(--space-3);
+  --alert-gap: var(--space-2);
+  --alert-symbol-size: 1.5rem;
+  --button-font-size: var(--font-size-sm);
+  --control-font-size: var(--font-size-sm);
+}
