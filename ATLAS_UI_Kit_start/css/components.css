@@ -1,4 +1,3 @@
-/* Базовые правила и каркас страницы уже подготовлены преподавателем. */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; color: var(--color-text); background: var(--color-page); font: var(--font-weight-normal) var(--font-size-base)/var(--line-height-body) var(--font-family-body); }
@@ -215,10 +214,14 @@ h2 { font-size: var(--font-size-xl); line-height: var(--line-height-tight); lett
   .topbar, .main { padding-left: var(--space-3); padding-right: var(--space-3); }
   .section__heading { display: block; }
   .section__heading > p { margin-top: var(--space-2) !important; }
-  .toolbar__field { flex-wrap: wrap; max-width: 100%; }
+  .toolbar__field { display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+    flex: 1 1 0;
+    min-width: 0; }
   .type-row { grid-template-columns: minmax(3.25rem, 4.5rem) minmax(0, 1fr); }
   .demo-panel, .section--card, .hero__aside { padding: var(--space-4); }
-  .select--toolbar { min-width: 0; width: 100%; }
+  .select--toolbar { width: 100%; min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }

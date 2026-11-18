@@ -1,6 +1,4 @@
-/* ATLAS UI Kit — 3 уровня: primitive → semantic → component. */
 :root {
-  /* 1. Примитивы: значения без привязки к интерфейсной роли. */
   --base-blue-300: #8ebcff;
   --base-blue-500: #2f73d0;
   --base-blue-600: #245fae;
@@ -76,7 +74,6 @@
   --radius-md: 0.75rem;
   --radius-lg: 1.125rem;
 
-  /* 2. Семантические токены — светлая тема (значение по умолчанию). */
   --color-page: var(--base-slate-50);
   --color-surface: var(--base-white);
   --color-surface-subtle: var(--base-slate-100);
@@ -106,7 +103,6 @@
   --shadow-surface: 0 10px 35px rgba(11, 32, 57, 0.055);
   color-scheme: light;
 
-  /* 3. Токены компонентов — связывают семантику с элементами. */
   --button-height: 2.75rem;
   --button-padding-inline: var(--space-5);
   --button-radius: var(--radius-sm);
@@ -164,12 +160,10 @@
   --alert-warning-border: var(--color-warning);
 }
 
-/* Принудительная светлая тема: цвета уже заданы в :root, здесь фиксируется color-scheme. */
 :root[data-theme="light"] {
   color-scheme: light;
 }
 
-/* Автоматическая тёмная тема — только когда пользователь не выбрал тему вручную. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
@@ -203,7 +197,6 @@
   }
 }
 
-/* Принудительная тёмная тема — не зависит от настроек ОС. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --color-page: var(--base-ink-950);
@@ -235,7 +228,6 @@
   --shadow-surface: 0 12px 32px rgb(0 0 0 / 0.35);
 }
 
-/* Компактная плотность меняет только геометрию компонентов, не цвета. */
 :root[data-density="compact"] {
   --button-height: 2.25rem;
   --control-height: 2.25rem;
