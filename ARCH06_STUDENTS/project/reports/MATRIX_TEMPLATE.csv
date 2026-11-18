@@ -1,15 +1,15 @@
 Компонент;Вариант;Состояние;Тема;Ширина_px;Ожидаемое поведение;Факт_до;Факт_после;Статус_OK_FAIL;Доказательство
-button;primary;default;light;1440;;;;;
-button;primary;focus-visible;dark;375;;;;;
-button;danger;hover;light;768;;;;;
-button;secondary;disabled;dark;320;;;;;
-field;email;untouched-invalid;light;1440;;;;;
-field;email;invalid-after-blur;dark;375;;;;;
-card;featured;long-text;light;320;;;;;
-card;default;nested-alert;dark;375;;;;;
-tag;danger;static;light;375;;;;;
-alert;warning;dark-contrast;dark;375;;;;;
-switch;enabled;keyboard-space;light;375;;;;;
-switch;disabled;tab-skip;dark;375;;;;;
-dialog;open;modal-focus;light;1024;;;;;
-dialog;closed;escape-focus-return;dark;375;;;;;
+button;primary;default;light;1440;Фон = var(--color-accent) (#3659d9), текст = var(--color-accent-ink);Фон #2939a8 из legacy (unlayered);Фон #3659d9 из components (в слое);OK;screenshots/button-primary-light-1440.png
+button;primary;focus-visible;dark;375;Видимая обводка 3px var(--color-focus), offset 3px;Обводки нет (outline:none в states);Обводка 3px #ffc27c;OK;screenshots/button-primary-focus-dark-375.png
+button;danger;hover;light;768;Фон = var(--color-danger-hover) (#971d2a), без !important;Фон #a41e24 !important из legacy;#971d2a из states без !important;OK;screenshots/button-danger-hover-light-768.png
+button;secondary;disabled;dark;320;opacity .45, pointer-events none, нативный disabled;Работало, но без cursor:not-allowed;opacity .45 + cursor:not-allowed;OK;screenshots/button-secondary-disabled-dark-320.png
+field;email;untouched-invalid;light;1440;Нейтральная рамка до blur;Красная рамка сразу (:invalid);Нейтральная рамка, aria-invalid отсутствует;OK;screenshots/field-email-untouched-light-1440.png
+field;email;invalid-after-blur;dark;375;Красная рамка после blur, aria-invalid=true;Красная рамка сразу;Красная после blur, aria-invalid=true;OK;screenshots/field-email-invalid-dark-375.png
+card;featured;long-text;light;320;Перенос текста, overflow-wrap:anywhere, нет горизонтального скролла;min-width:22rem → overflow;min-width:0 + overflow-wrap:anywhere, скролла нет;OK;screenshots/card-featured-long-light-320.png
+card;default;nested-alert;dark;375;Вложенный .ui-alert не наследует font-size карточки;.ui-card p перебивал размер алерта (font-size:.69rem);Вложенный алерт сохраняет свои размеры;OK;screenshots/card-default-nested-dark-375.png
+tag;danger;static;light;375;Фон = var(--color-danger-bg), текст = var(--color-danger), без hover/cursor;Фон #c12236 из .is-danger (UX-141), cursor:pointer;Фон #fff0f2, без ложной интерактивности;OK;screenshots/tag-danger-static-light-375.png
+alert;warning;dark-contrast;dark;375;Фон #574223, текст #ffe0a3, контраст ≥ 4.5:1;Текст #111827 (тёмный) на тёмном фоне — плохой контраст;Текст var(--color-ink) #eef3ff — контраст OK;OK;screenshots/alert-warning-dark-375.png
+switch;enabled;keyboard-space;light;375;Tab фокусирует, Space переключает, видна обводка;display:none → недоступен с клавиатуры;position:absolute + visually-hidden, Space работает;OK;screenshots/switch-enabled-space-light-375.png
+switch;disabled;tab-skip;dark;375;Tab пропускает disabled, opacity .4;Tab не доходил (display:none);Tab пропускает (disabled), opacity .4;OK;screenshots/switch-disabled-dark-375.png
+dialog;open;modal-focus;light;1024;:modal = true, Tab не уходит под диалог;show() → не модальный, Tab уходил;showModal() → :modal, inert на фоне;OK;screenshots/dialog-open-modal-light-1024.png
+dialog;closed;escape-focus-return;dark;375;Escape закрывает, фокус возвращается на триггер;show() → Escape не закрывал модально;showModal() → Escape закрывает, фокус на #open-dialog;OK;screenshots/dialog-closed-dark-375.png
