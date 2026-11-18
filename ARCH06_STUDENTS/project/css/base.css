@@ -14,7 +14,7 @@
 .site-header { background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
 .site-header__content { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 5rem; }
 .brand { display: inline-flex; align-items: center; text-decoration: none; gap: .6rem; line-height: 1.1; font-size: 1.1rem; font-weight: 800; letter-spacing: .02em; }
-.brand__mark { display: grid; place-items: center; width: 2.45rem; height: 2.45rem; border-radius: .7rem; color: white; background: #3158d2; }
+.brand__mark { display: grid; place-items: center; width: 2.45rem; height: 2.45rem; border-radius: .7rem; color: var(--color-accent-ink); background: var(--color-accent); }
 .brand small { display: block; font-size: .65rem; font-weight: 500; color: var(--color-muted); letter-spacing: .08em; margin-top: .25rem; }
 .nav { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: .9rem; color: var(--color-muted); }
 .nav a { text-decoration: none; }

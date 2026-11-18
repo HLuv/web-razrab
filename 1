@@ -1,0 +1,892 @@
+[33mcommit 3a6e44fc1a0fcbdd79f817519262b80cf563f906[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: HLuv <korolishut220@gmail.com>
+Date:   Wed Nov 18 21:53:30 2026 +0300
+
+    before: tests 4 pass / 14 fail
+
+[1mdiff --git a/ARCH06_STUDENTS/project/.github/workflows/ci.yml b/ARCH06_STUDENTS/project/.github/workflows/ci.yml[m
+[1mnew file mode 100644[m
+[1mindex 0000000..87cd761[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/.github/workflows/ci.yml[m
+[36m@@ -0,0 +1,14 @@[m
+[32m+[m[32mname: CSS Architecture Verification[m
+[32m+[m[32mon:[m
+[32m+[m[32m  push:[m
+[32m+[m[32m  pull_request:[m
+[32m+[m[32mjobs:[m
+[32m+[m[32m  architecture:[m
+[32m+[m[32m    runs-on: ubuntu-latest[m
+[32m+[m[32m    steps:[m
+[32m+[m[32m      - uses: actions/checkout@v4[m
+[32m+[m[32m      - uses: actions/setup-node@v4[m
+[32m+[m[32m        with:[m
+[32m+[m[32m          node-version: '22'[m
+[32m+[m[32m      - name: Verify structural criteria[m
+[32m+[m[32m        run: npm test[m
+[1mdiff --git a/ARCH06_STUDENTS/project/.gitignore b/ARCH06_STUDENTS/project/.gitignore[m
+[1mnew file mode 100644[m
+[1mindex 0000000..1d8b6c3[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/.gitignore[m
+[36m@@ -0,0 +1,4 @@[m
+[32m+[m[32mnode_modules/[m
+[32m+[m[32mplaywright-report/[m
+[32m+[m[32mtest-results/[m
+[32m+[m[32m.DS_Store[m
+[1mdiff --git a/ARCH06_STUDENTS/project/README.md b/ARCH06_STUDENTS/project/README.md[m
+[1mnew file mode 100644[m
+[1mindex 0000000..df79fb0[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/README.md[m
+[36m@@ -0,0 +1,46 @@[m
+[32m+[m[32m# ATLAS UI · CSS Architecture Rescue[m
+[32m+[m
+[32m+[m[32m**Учебный проект содержит намеренные ошибки.** Это заготовка, а не готовое решение.[m
+[32m+[m
+[32m+[m[32m## Запуск[m
+[32m+[m
+[32m+[m[32m1. Установите Node.js 18 или новее.[m
+[32m+[m[32m2. В терминале из корня проекта: `npm run dev` (никаких зависимостей для запуска не нужно).[m
+[32m+[m[32m3. Откройте `http://127.0.0.1:5173` в современном браузере.[m
+[32m+[m[32m4. Выполните `npm test` — часть тестов ДОЛЖНА не пройти до исправления.[m
+[32m+[m[32m5. Не открывайте HTML через `file://`: используйте локальный сервер.[m
+[32m+[m
+[32m+[m[32m## Браузерные тесты (дополнительно)[m
+[32m+[m
+[32m+[m[32m```bash[m
+[32m+[m[32mnpm install --save-dev @playwright/test[m
+[32m+[m[32mnpx playwright install chromium[m
+[32m+[m[32mnpm run test:e2e[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32m> Первые запуски могут требовать подключения к интернету для загрузки Playwright и браузера.[m
+[32m+[m
+[32m+[m[32m## Цель[m
+[32m+[m
+[32m+[m[32mСпроектировать предсказуемый каскад, устранить дефекты, реализовать состояния 7 семейств компонентов и подтвердить отсутствие регрессий. Работа высокого уровня: важнее обоснованное решение, чем визуальная косметика.[m
+[32m+[m
+[32m+[m[32m## Работать в основном с[m
+[32m+[m
+[32m+[m[32m- `css/app.css` — объявление слоёв, импорты;[m
+[32m+[m[32m- `css/legacy.css` — чужой CSS; нельзя удалять сам виджет;[m
+[32m+[m[32m- `css/components.css` и `css/states.css` — компоненты, состояния;[m
+[32m+[m[32m- `css/tokens.css` — семантические токены и темы;[m
+[32m+[m[32m- `js/app.js` — минимальные интеракции, диалог, валидация;[m
+[32m+[m[32m- `index.html` — семантика, корректные состояния и примеры.[m
+[32m+[m
+[32m+[m[32m## Артефакты сдачи[m
+[32m+[m
+[32m+[m[32m1. Ссылка на GitHub с коммитами до и после рефакторинга.[m
+[32m+[m[32m2. Заполненные `reports/AUDIT_TEMPLATE.md`, `reports/MATRIX_TEMPLATE.csv`, `reports/ADR_TEMPLATE.md`, `reports/REGRESSION_TEMPLATE.md`.[m
+[32m+[m[32m3. `npm test` без провалов и браузерные проверки (Playwright / ручной чек-лист).[m
+[32m+[m[32m4. Скриншоты на 320, 375, 768, 1024, 1440, 1920 px + две темы.[m
+[32m+[m[32m5. Видео не требуется; демонстрация работы и неожиданная правка на защите обязательны.[m
+[32m+[m
+[32m+[m[32m## Принцип честной проверки[m
+[32m+[m
+[32m+[m[32mНе разрешается просто удалять сложные компоненты/разметку, менять проверки для получения зелёного результата, отключать стили vendor, вставлять `!important`, скрывать горизонтальное переполнение на `body` без устранения причины.[m
+[1mdiff --git a/ARCH06_STUDENTS/project/css/app.css b/ARCH06_STUDENTS/project/css/app.css[m
+[1mnew file mode 100644[m
+[1mindex 0000000..20a3937[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/css/app.css[m
+[36m@@ -0,0 +1,8 @@[m
+[32m+[m[32m/* ARCHITECTURE ENTRY POINT. CAUTION: an intentionally unsafe import exists below. */[m
+[32m+[m[32m@layer reset, legacy, tokens, base, components, states, utilities;[m
+[32m+[m[32m@import url('./legacy.css'); /* TODO: investigate unlayered precedence */[m
+[32m+[m[32m@import url('./tokens.css') layer(tokens);[m
+[32m+[m[32m@import url('./base.css') layer(base);[m
+[32m+[m[32m@import url('./components.css') layer(components);[m
+[32m+[m[32m@import url('./states.css') layer(states);[m
+[32m+[m[32m@import url('./utilities.css') layer(utilities);[m
+[1mdiff --git a/ARCH06_STUDENTS/project/css/base.css b/ARCH06_STUDENTS/project/css/base.css[m
+[1mnew file mode 100644[m
+[1mindex 0000000..ceb4f50[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/css/base.css[m
+[36m@@ -0,0 +1,65 @@[m
+[32m+[m[32m:where(*, *::before, *::after) { box-sizing: border-box; }[m
+[32m+[m[32m:where(html) { scroll-behavior: smooth; }[m
+[32m+[m[32m:where(body) { margin: 0; font: 400 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--color-canvas); color: var(--color-ink); }[m
+[32m+[m[32m:where(button, input, textarea) { font: inherit; }[m
+[32m+[m[32m:where(button) { cursor: pointer; }[m
+[32m+[m[32m:where(a) { color: inherit; }[m
+[32m+[m[32m:where(h1, h2, h3, p) { margin-block-start: 0; }[m
+[32m+[m[32m:where(h2) { line-height: 1.2; }[m
+[32m+[m[32m:where(:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 3px; }[m
+[32m+[m[32m:where([hidden]) { display: none; }[m
+[32m+[m[32m.skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 200; padding: .7rem; background: var(--color-surface); }[m
+[32m+[m[32m.skip-link:focus { top: 1rem; }[m
+[32m+[m[32m.shell { width: min(100% - 2.5rem, 1200px); margin-inline: auto; }[m
+[32m+[m[32m.site-header { background: var(--color-surface); border-bottom: 1px solid var(--color-border); }[m
+[32m+[m[32m.site-header__content { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 5rem; }[m
+[32m+[m[32m.brand { display: inline-flex; align-items: center; text-decoration: none; gap: .6rem; line-height: 1.1; font-size: 1.1rem; font-weight: 800; letter-spacing: .02em; }[m
+[32m+[m[32m.brand__mark { display: grid; place-items: center; width: 2.45rem; height: 2.45rem; border-radius: .7rem; color: white; background: #3158d2; }[m
+[32m+[m[32m.brand small { display: block; font-size: .65rem; font-weight: 500; color: var(--color-muted); letter-spacing: .08em; margin-top: .25rem; }[m
+[32m+[m[32m.nav { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: .9rem; color: var(--color-muted); }[m
+[32m+[m[32m.nav a { text-decoration: none; }[m
+[32m+[m[32m.nav a:hover { color: var(--color-ink); }[m
+[32m+[m[32m.site-header__actions { display: flex; align-items: center; gap: .5rem; }[m
+[32m+[m[32m.hero { display: grid; grid-template-columns: 1.45fr .85fr; gap: clamp(2rem, 6vw, 5rem); padding-block: 3.6rem; align-items: center; }[m
+[32m+[m[32m.eyebrow { text-transform: uppercase; letter-spacing: .15em; font-size: .68rem; font-weight: 800; color: var(--color-accent); }[m
+[32m+[m[32m.hero h1 { margin-block: 1rem; font-size: clamp(2.3rem, 4.2vw, 4.1rem); letter-spacing: -.055em; line-height: 1.07; }[m
+[32m+[m[32m.hero h1 span { color: var(--color-accent); }[m
+[32m+[m[32m.hero__copy > p { max-width: 42rem; color: var(--color-muted); font-size: 1.04rem; }[m
+[32m+[m[32m.hero__actions { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1.6rem; }[m
+[32m+[m[32m.hero__panel { padding: 1.5rem; border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); background: var(--color-surface); }[m
+[32m+[m[32m.hero__signal { font-size: 4.9rem; line-height: 1.1; font-weight: 900; letter-spacing: -.09em; margin: 1rem 0; }[m
+[32m+[m[32m.hero__signal b { color: var(--color-accent); }[m
+[32m+[m[32m.metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; border-block: 1px solid var(--color-border); padding-block: 1rem; }[m
+[32m+[m[32m.metric-grid strong { display: block; font-size: 1.7rem; }[m
+[32m+[m[32m.metric-grid small { color: var(--color-muted); font-size: .68rem; line-height: 1.3; display: block; }[m
+[32m+[m[32m.hero__panel > p { font-size: .78rem; color: var(--color-muted); margin: 1rem 0 0; }[m
+[32m+[m[32m.app-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 2.2rem; align-items: start; }[m
+[32m+[m[32m.sidebar { position: sticky; top: 1.5rem; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1.15rem; background: var(--color-surface); }[m
+[32m+[m[32m.sidebar__title { color: var(--color-muted); font-size: .7rem; font-weight: 800; letter-spacing: .08em; }[m
+[32m+[m[32m.sidebar nav { display: grid; gap: .4rem; margin-block: 1rem; }[m
+[32m+[m[32m.sidebar nav a { text-decoration: none; color: var(--color-muted); font-size: .84rem; padding: .45rem .55rem; border-radius: var(--radius-sm); }[m
+[32m+[m[32m.sidebar nav a:hover { background: var(--color-surface-alt); color: var(--color-ink); }[m
+[32m+[m[32m.sidebar__hint { padding-top: .9rem; border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: .75rem; }[m
+[32m+[m[32m.workbench { min-width: 0; }[m
+[32m+[m[32m.lab-section { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1.6rem; margin-bottom: 1.3rem; scroll-margin-top: 1rem; }[m
+[32m+[m[32m.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }[m
+[32m+[m[32m.section-heading h2 { margin: .25rem 0 .35rem; font-size: 1.45rem; letter-spacing: -.03em; }[m
+[32m+[m[32m.section-intro { color: var(--color-muted); margin: 0 0 1.25rem; font-size: .9rem; }[m
+[32m+[m[32m.sample-panel { border-radius: var(--radius-md); padding: 1.35rem; background: var(--color-surface-alt); border: 1px dashed var(--color-border); }[m
+[32m+[m[32m.sample-row { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem; margin-bottom: .7rem; }[m
+[32m+[m[32m.sample-row:last-child { margin-bottom: 0; }[m
+[32m+[m[32m.mini-note { color: var(--color-muted); font-size: .83rem; margin: .7rem 0 0; }[m
+[32m+[m[32m.incidents { margin-block: 3.3rem; }[m
+[32m+[m[32m.incident-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }[m
+[32m+[m[32m.incident-grid article { border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1rem; background: var(--color-surface); }[m
+[32m+[m[32m.incident-grid b { color: var(--color-accent); font-size: .75rem; }[m
+[32m+[m[32m.incident-grid h3 { font-size: 1rem; line-height: 1.35; margin: .5rem 0; }[m
+[32m+[m[32m.incident-grid p { color: var(--color-muted); font-size: .82rem; margin: 0; }[m
+[32m+[m[32m.legacy-zone { padding: 2rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); margin-bottom: 3.5rem; }[m
+[32m+[m[32m.legacy-zone > p { color: var(--color-muted); }[m
+[32m+[m[32m.legacy-widget { padding: 1.1rem; background: #edf1f7; color: #1d2b3e; border: 1px solid #bdc6d3; max-width: 32rem; }[m
+[32m+[m[32m.legacy-widget h3 { margin: 0; }[m
+[32m+[m[32m.legacy-widget p { font-size: .86rem; }[m
+[32m+[m[32m.site-footer { padding-block: 1.5rem; border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: .78rem; }[m
+[32m+[m[32m@media (max-width: 960px) { .nav { display: none; } .app-layout { grid-template-columns: minmax(0, 1fr); } .sidebar { position: static; } .sidebar nav { grid-template-columns: repeat(4, 1fr); } .hero { grid-template-columns: 1fr; } .incident-grid { grid-template-columns: repeat(2, 1fr); } }[m
+[32m+[m[32m@media (max-width: 620px) { .shell { width: min(100% - 1.2rem, 1200px); } .site-header__content { flex-wrap: wrap; padding-block: .8rem; } .site-header__actions { width: 100%; } .hero { padding-block: 2rem; } .sidebar nav { grid-template-columns: repeat(2, 1fr); } .lab-section { padding: 1.1rem; } .incident-grid { grid-template-columns: 1fr; } .metric-grid { gap: .25rem; } }[m
+[1mdiff --git a/ARCH06_STUDENTS/project/css/components.css b/ARCH06_STUDENTS/project/css/components.css[m
+[1mnew file mode 100644[m
+[1mindex 0000000..28abec6[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/css/components.css[m
+[36m@@ -0,0 +1,56 @@[m
+[32m+[m[32m/* BASE COMPONENT STYLES. Some inconsistencies are intentional. */[m
+[32m+[m[32m.ui-button { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: var(--control-height); padding: .65rem 1.1rem; border: 1px solid transparent; text-decoration: none; font-weight: 700; font-size: .86rem; border-radius: var(--radius-md); transition: background-color var(--motion-fast), transform var(--motion-fast), box-shadow var(--motion-fast); }[m
+[32m+[m[32m.ui-button { letter-spacing: .005em; padding-inline: 1.25rem; } /* DUPLICATED RULE: audit this. */[m
+[32m+[m[32m.ui-button--primary { background: #3659d9; color: #ffffff; }[m
+[32m+[m[32m.ui-button--secondary { background: var(--color-surface); color: var(--color-ink); border-color: var(--color-border); }[m
+[32m+[m[32m.ui-button--ghost { background: transparent; color: var(--color-ink); }[m
+[32m+[m[32m.ui-button--danger { background: #b42336; color: #fff; }[m
+[32m+[m[32m.ui-button--sm { min-height: 2.15rem; padding: .4rem .75rem; font-size: .78rem; }[m
+[32m+[m[32m.ui-button--lg { min-height: 3.25rem; padding: .85rem 1.4rem; font-size: 1rem; }[m
+[32m+[m[32m.ui-field { display: flex; flex-direction: column; gap: .4rem; }[m
+[32m+[m[32m.ui-field label { font-weight: 650; font-size: .88rem; }[m
+[32m+[m[32m.ui-field input, .ui-field textarea { width: 100%; min-width: 20rem; padding: .7rem .8rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-ink); }[m
+[32m+[m[32m.ui-field__hint { font-size: .75rem; color: var(--color-muted); }[m
+[32m+[m[32m.ui-field__actions { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }[m
+[32m+[m[32m.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }[m
+[32m+[m[32m.ui-field--full, .ui-field__actions { grid-column: 1 / -1; }[m
+[32m+[m[32m.ui-card { display: flex; flex-direction: column; min-width: 22rem; padding: 1.15rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-card); }[m
+[32m+[m[32m.ui-card--featured { border-color: var(--color-accent); }[m
+[32m+[m[32m.ui-card__meta { display: flex; justify-content: space-between; align-items: center; gap: .6rem; margin-bottom: .9rem; color: var(--color-muted); font-size: .7rem; }[m
+[32m+[m[32m.ui-card h3 { font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }[m
+[32m+[m[32m.ui-card p { color: var(--color-muted); font-size: .82rem; }[m
+[32m+[m[32m.ui-card > .ui-button { align-self: flex-start; margin-top: auto; }[m
+[32m+[m[32m.card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }[m
+[32m+[m[32m.ui-tag { display: inline-flex; align-items: center; min-height: 1.6rem; border-radius: 50px; font-size: .69rem; line-height: 1.2; font-weight: 750; padding: .25rem .65rem; white-space: nowrap; }[m
+[32m+[m[32m.ui-tag--neutral { background: var(--color-surface-alt); border: 1px solid var(--color-border); color: var(--color-muted); }[m
+[32m+[m[32m.ui-tag--success { background: var(--color-success-bg); color: var(--color-success); }[m
+[32m+[m[32m.ui-tag--warning { background: var(--color-warning-bg); color: var(--color-warning); }[m
+[32m+[m[32m.ui-tag--danger { background: var(--color-danger-bg); color: var(--color-danger); }[m
+[32m+[m[32m.ui-alert { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem; border-radius: var(--radius-md); border: 1px solid; color: #111827; }[m
+[32m+[m[32m.ui-alert strong { font-size: .9rem; }[m
+[32m+[m[32m.ui-alert p { margin: .25rem 0 0; font-size: .83rem; }[m
+[32m+[m[32m.ui-alert--info { background: var(--color-info-bg); border-color: var(--color-info); }[m
+[32m+[m[32m.ui-alert--success { background: var(--color-success-bg); border-color: var(--color-success); }[m
+[32m+[m[32m.ui-alert--warning { background: var(--color-warning-bg); border-color: var(--color-warning); }[m
+[32m+[m[32m.ui-alert--danger { background: var(--color-danger-bg); border-color: var(--color-danger); }[m
+[32m+[m[32m.alerts-stack { display: grid; gap: .7rem; margin-bottom: 1.1rem; }[m
+[32m+[m[32m.ui-alert__dismiss { align-self: start; border: 0; background: transparent; color: inherit; font-size: 1.4rem; line-height: 1; padding: .2rem; }[m
+[32m+[m[32m.settings-list { display: grid; border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }[m
+[32m+[m[32m.ui-switch { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem; cursor: pointer; }[m
+[32m+[m[32m.ui-switch + .ui-switch { border-top: 1px solid var(--color-border); }[m
+[32m+[m[32m.ui-switch__copy { display: grid; gap: .15rem; }[m
+[32m+[m[32m.ui-switch__copy strong { font-size: .88rem; }[m
+[32m+[m[32m.ui-switch__copy small { color: var(--color-muted); }[m
+[32m+[m[32m.ui-switch input { display: none; } /* BUG: invisible for keyboard and accessibility tree */[m
+[32m+[m[32m.ui-switch__track { flex: 0 0 2.6rem; width: 2.6rem; height: 1.5rem; background: #adb7c6; border-radius: 2rem; padding: .2rem; transition: background-color var(--motion-fast); }[m
+[32m+[m[32m.ui-switch__thumb { display: block; width: 1.1rem; height: 1.1rem; background: white; border-radius: 50%; transition: transform var(--motion-fast); }[m
+[32m+[m[32m.ui-switch input:checked + .ui-switch__track { background: var(--color-accent); }[m
+[32m+[m[32m.ui-switch input:checked + .ui-switch__track .ui-switch__thumb { transform: translateX(1.1rem); }[m
+[32m+[m[32m.ui-switch input:disabled + .ui-switch__track { opacity: .4; }[m
+[32m+[m[32m.ui-dialog { width: min(92vw, 30rem); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1.6rem; background: var(--color-surface); color: var(--color-ink); box-shadow: 0 24px 90px rgba(8, 15, 45, .28); }[m
+[32m+[m[32m.ui-dialog::backdrop { background: rgba(10, 17, 40, .65); backdrop-filter: blur(3px); }[m
+[32m+[m[32m.ui-dialog__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }[m
+[32m+[m[32m.ui-dialog h2 { margin: .8rem 0 .5rem; }[m
+[32m+[m[32m.ui-dialog p { color: var(--color-muted); }[m
+[32m+[m[32m.ui-dialog__actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1.6rem; }[m
+[32m+[m[32m@media (max-width: 720px) { .card-grid, .form-grid { grid-template-columns: 1fr; } }[m
+[1mdiff --git a/ARCH06_STUDENTS/project/css/legacy.css b/ARCH06_STUDENTS/project/css/legacy.css[m
+[1mnew file mode 100644[m
+[1mindex 0000000..c55f6e2[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/css/legacy.css[m
+[36m@@ -0,0 +1,9 @@[m
+[32m+[m[32m/* VENDOR STYLESHEET — inherited from a contractor; cannot be deleted. */[m
+[32m+[m[32mbutton { border-radius: 0; }[m
+[32m+[m[32m#workbench .ui-button { background: #2939a8; padding: .45rem .65rem; }[m
+[32m+[m[32m#workbench .ui-button.is-danger { background: #a41e24 !important; }[m
+[32m+[m[32m.is-danger { color: #fff; }[m
+[32m+[m[32m.ui-card p { font-size: .69rem; }[m
+[32m+[m[32minput { outline: none; }[m
+[32m+[m[32m.legacy-widget { font-family: Georgia, serif; border: 2px dashed #8492ac; }[m
+[32m+[m[32m.legacy-action { border: 0; background: #243b6b; color: white; padding: .55rem .9rem; font: inherit; }[m
+[1mdiff --git a/ARCH06_STUDENTS/project/css/states.css b/ARCH06_STUDENTS/project/css/states.css[m
+[1mnew file mode 100644[m
+[1mindex 0000000..43999cb[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/css/states.css[m
+[36m@@ -0,0 +1,14 @@[m
+[32m+[m[32m/* INTERACTION STATES: intentionally incomplete and in conflict with base. */[m
+[32m+[m[32m.ui-button:hover { transform: translateY(-1px); }[m
+[32m+[m[32m.ui-button--primary:hover { background: var(--color-accent-hover); }[m
+[32m+[m[32m.ui-button--secondary:hover, .ui-button--ghost:hover { background: var(--color-surface-alt); }[m
+[32m+[m[32m.ui-button--danger:hover { background: #971d2a; }[m
+[32m+[m[32m.ui-button:focus { outline: none; } /* BUG: removes visible keyboard focus */[m
+[32m+[m[32m.ui-button:active { transform: translateY(0); }[m
+[32m+[m[32m.ui-button:disabled { opacity: .45; pointer-events: none; }[m
+[32m+[m[32m.ui-field:has(input:invalid) input { border-color: #b42336; background: #fff0f2; } /* BUG: premature invalid state */[m
+[32m+[m[32m.ui-field:has(input:invalid) .ui-field__hint { color: #b42336; }[m
+[32m+[m[32m.is-danger { background: #c12236; color: #ffffff; } /* BUG: global class conflicts with tags and alerts */[m
+[32m+[m[32m:is(.ui-card, #workbench) .ui-tag { padding-inline: 1rem; } /* BUG: :is() inherits high specificity from ID */[m
+[32m+[m[32m.ui-tag:hover { filter: brightness(.94); cursor: pointer; } /* BUG: tag has no action */[m
+[32m+[m[32m.ui-alert { transition: background-color 240ms, color 240ms; }[m
+[1mdiff --git a/ARCH06_STUDENTS/project/css/tokens.css b/ARCH06_STUDENTS/project/css/tokens.css[m
+[1mnew file mode 100644[m
+[1mindex 0000000..54012bc[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/css/tokens.css[m
+[36m@@ -0,0 +1,48 @@[m
+[32m+[m[32m:root {[m
+[32m+[m[32m  --color-canvas: #f3f5fb;[m
+[32m+[m[32m  --color-surface: #ffffff;[m
+[32m+[m[32m  --color-surface-alt: #f8f9ff;[m
+[32m+[m[32m  --color-ink: #18233f;[m
+[32m+[m[32m  --color-muted: #56647d;[m
+[32m+[m[32m  --color-border: #d5dbea;[m
+[32m+[m[32m  --color-accent: #3659d9;[m
+[32m+[m[32m  --color-accent-hover: #2344be;[m
+[32m+[m[32m  --color-accent-ink: #ffffff;[m
+[32m+[m[32m  --color-focus: #e8791a;[m
+[32m+[m[32m  --color-danger: #bb283a;[m
+[32m+[m[32m  --color-danger-bg: #fff0f2;[m
+[32m+[m[32m  --color-success: #1b7850;[m
+[32m+[m[32m  --color-success-bg: #e8f9f0;[m
+[32m+[m[32m  --color-warning: #855014;[m
+[32m+[m[32m  --color-warning-bg: #fff5dd;[m
+[32m+[m[32m  --color-info: #1b6094;[m
+[32m+[m[32m  --color-info-bg: #edf6ff;[m
+[32m+[m[32m  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem;[m
+[32m+[m[32m  --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem;[m
+[32m+[m[32m  --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;[m
+[32m+[m[32m  --radius-sm: .45rem; --radius-md: .75rem; --radius-lg: 1.1rem;[m
+[32m+[m[32m  --shadow-card: 0 15px 45px rgba(30, 42, 87, .08);[m
+[32m+[m[32m  --control-height: 2.75rem;[m
+[32m+[m[32m  --motion-fast: 160ms;[m
+[32m+[m[32m}[m
+[32m+[m[32m:root[data-theme='dark'] {[m
+[32m+[m[32m  --color-canvas: #10182b;[m
+[32m+[m[32m  --color-surface: #18243d;[m
+[32m+[m[32m  --color-surface-alt: #202e4a;[m
+[32m+[m[32m  --color-ink: #eef3ff;[m
+[32m+[m[32m  --color-muted: #bcc8dc;[m
+[32m+[m[32m  --color-border: #3d4b66;[m
+[32m+[m[32m  --color-accent: #90a6ff;[m
+[32m+[m[32m  --color-accent-hover: #b0befd;[m
+[32m+[m[32m  --color-accent-ink: #0c1834;[m
+[32m+[m[32m  --color-focus: #ffc27c;[m
+[32m+[m[32m  --color-danger: #ff9dab;[m
+[32m+[m[32m  --color-danger-bg: #572635;[m
+[32m+[m[32m  --color-success: #90e7ba;[m
+[32m+[m[32m  --color-success-bg: #174438;[m
+[32m+[m[32m  --color-warning: #ffe0a3;[m
+[32m+[m[32m  --color-warning-bg: #574223;[m
+[32m+[m[32m  --color-info: #a9d8ff;[m
+[32m+[m[32m  --color-info-bg: #193d5c;[m
+[32m+[m[32m  --shadow-card: 0 15px 45px rgba(0, 0, 0, .18);[m
+[32m+[m[32m}[m
+[1mdiff --git a/ARCH06_STUDENTS/project/css/utilities.css b/ARCH06_STUDENTS/project/css/utilities.css[m
+[1mnew file mode 100644[m
+[1mindex 0000000..10ebd2b[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/css/utilities.css[m
+[36m@@ -0,0 +1,6 @@[m
+[32m+[m[32m/* Small, explicit utilities only; do not turn this into a second component layer. */[m
+[32m+[m[32m.u-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }[m
+[32m+[m[32m@media (max-width: 440px) {[m
+[32m+[m[32m  .site-header__actions .ui-button { width: 100%; }[m
+[32m+[m[32m  .hero__actions .ui-button { width: 100%; }[m
+[32m+[m[32m}[m
+[1mdiff --git a/ARCH06_STUDENTS/project/index.html b/ARCH06_STUDENTS/project/index.html[m
+[1mnew file mode 100644[m
+[1mindex 0000000..388febc[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/index.html[m
+[36m@@ -0,0 +1,52 @@[m
+[32m+[m[32m<!doctype html>[m
+[32m+[m[32m<html lang="ru" data-theme="light">[m
+[32m+[m[32m<head>[m
+[32m+[m[32m  <meta charset="utf-8">[m
+[32m+[m[32m  <meta name="viewport" content="width=device-width, initial-scale=1">[m
+[32m+[m[32m  <meta name="color-scheme" content="light dark">[m
+[32m+[m[32m  <title>Atlas UI — CSS Architecture Rescue</title>[m
+[32m+[m[32m  <link rel="stylesheet" href="./css/app.css">[m
+[32m+[m[32m  <script type="module" src="./js/app.js"></script>[m
+[32m+[m[32m</head>[m
+[32m+[m[32m<body>[m
+[32m+[m[32m  <a class="skip-link" href="#workbench">Перейти к компонентам</a>[m
+[32m+[m[32m  <header class="site-header">[m
+[32m+[m[32m    <div class="shell site-header__content">[m
+[32m+[m[32m      <a href="#top" class="brand" aria-label="Atlas UI, главная"><span class="brand__mark">A</span><span>ATLAS <strong>UI</strong><small>component lab / v0.6</small></span></a>[m
+[32m+[m[32m      <nav class="nav" aria-label="Главная навигация"><a href="#workbench">Компоненты</a><a href="#incidents">Инциденты</a><a href="#legacy-zone">Legacy</a></nav>[m
+[32m+[m[32m      <div class="site-header__actions">[m
+[32m+[m[32m        <button class="ui-button ui-button--ghost ui-button--sm" id="theme-toggle" type="button" aria-pressed="false">🌙 Сменить тему</button>[m
+[32m+[m[32m        <button class="ui-button ui-button--primary ui-button--sm" id="open-dialog" type="button">Настройки UI ↗</button>[m
+[32m+[m[32m      </div>[m
+[32m+[m[32m    </div>[m
+[32m+[m[32m  </header>[m
+[32m+[m[32m  <main id="top">[m
+[32m+[m[32m    <section class="hero shell" aria-labelledby="hero-title">[m
+[32m+[m[32m      <div class="hero__copy"><span class="eyebrow">LAB / ARCH-07 · FRONTEND ENGINEERING</span>[m
+[32m+[m[32m        <h1 id="hero-title">Одна библиотека.<br><span>Слишком много конфликтов.</span></h1>[m
+[32m+[m[32m        <p>После слияния двух команд состояния компонентов ведут себя непредсказуемо. Исследуйте исходный код, исправьте архитектуру и докажите корректность результата.</p>[m
+[32m+[m[32m        <div class="hero__actions"><a href="#workbench" class="ui-button ui-button--primary">Открыть стенд</a><a href="#incidents" class="ui-button ui-button--secondary">Изучить симптомы</a></div>[m
+[32m+[m[32m      </div>[m
+[32m+[m[32m      <div class="hero__panel" aria-label="Сводка инцидента"><span class="eyebrow">INCIDENT SUMMARY</span><div class="hero__signal">CSS <b>↯</b></div><div class="metric-grid"><div><strong>07</strong><small>семейств компонентов</small></div><div><strong>18</strong><small>внедрённых дефектов</small></div><div><strong>06</strong><small>контрольных ширин</small></div></div><p>Каждый симптом должен иметь доказанную причину и регрессионную проверку.</p></div>[m
+[32m+[m[32m    </section>[m
+[32m+[m[32m    <div class="shell app-layout">[m
+[32m+[m[32m      <aside class="sidebar"><div class="sidebar__title">СПРАВОЧНИК ЛАБОРАТОРИИ</div><nav aria-label="Разделы стенда"><a href="#buttons">01 · Кнопки</a><a href="#fields">02 · Поля</a><a href="#cards">03 · Карточки</a><a href="#tags">04 · Теги</a><a href="#alerts">05 · Уведомления</a><a href="#switches">06 · Переключатели</a><a href="#dialogs">07 · Диалоги</a></nav><p class="sidebar__hint">Фиксируйте фактические стили через DevTools → Computed / Layers.</p></aside>[m
+[32m+[m[32m      <div class="workbench" id="workbench">[m
+[32m+[m[32m        <section class="lab-section" id="buttons" aria-labelledby="buttons-title"><div class="section-heading"><div><span class="eyebrow">COMPONENT 01</span><h2 id="buttons-title">Кнопки и варианты</h2></div><span class="ui-tag ui-tag--neutral">4 варианта · 3 размера</span></div><p class="section-intro">Проверьте приоритет, hover, focus-visible, active и disabled для каждого варианта.</p>[m
+[32m+[m[32m          <div class="sample-panel"><div class="sample-row"><button class="ui-button ui-button--primary" type="button">Основное действие</button><button class="ui-button ui-button--secondary" type="button">Вторичное</button><button class="ui-button ui-button--ghost" type="button">Тихое действие</button><button class="ui-button ui-button--danger is-danger" type="button">Удалить</button></div><div class="sample-row"><button class="ui-button ui-button--primary ui-button--sm" type="button">Маленькая</button><button class="ui-button ui-button--primary" type="button">Обычная</button><button class="ui-button ui-button--primary ui-button--lg" type="button">Большая</button><button class="ui-button ui-button--primary" disabled type="button">Недоступна</button></div></div>[m
+[32m+[m[32m        </section>[m
+[32m+[m[32m        <section class="lab-section" id="fields" aria-labelledby="fields-title"><div class="section-heading"><div><span class="eyebrow">COMPONENT 02</span><h2 id="fields-title">Поля и валидация</h2></div><span class="ui-tag ui-tag--warning">сложное поведение</span></div><p class="section-intro">Сообщение об ошибке не должно появляться до взаимодействия пользователя. Фокус должен сохраняться во всех темах.</p><form class="form-grid" id="demo-form" novalidate><div class="ui-field"><label for="user-name">Имя сотрудника <span aria-hidden="true">*</span></label><input type="text" id="user-name" name="name" required placeholder="Например, Мария Орлова"><span class="ui-field__hint" id="name-hint">Укажите имя для сохранения изменений</span></div><div class="ui-field"><label for="user-email">Корпоративная почта <span aria-hidden="true">*</span></label><input type="email" id="user-email" name="email" required placeholder="name@company.ru" aria-describedby="email-hint"><span class="ui-field__hint" id="email-hint">Мы отправим подтверждение на эту почту</span></div><div class="ui-field ui-field--full"><label for="user-note">Комментарий</label><textarea id="user-note" rows="3" placeholder="Сообщение проектной команде"></textarea></div><div class="ui-field__actions"><button class="ui-button ui-button--primary" type="submit">Проверить форму</button><span id="form-feedback" role="status" aria-live="polite"></span></div></form></section>[m
+[32m+[m[32m        <section class="lab-section" id="cards" aria-labelledby="cards-title"><div class="section-heading"><div><span class="eyebrow">COMPONENT 03</span><h2 id="cards-title">Карточки в контейнере</h2></div><span class="ui-tag ui-tag--neutral">длинный контент</span></div><p class="section-intro">Компонент должен выдерживать вложенные элементы, длинные заголовки и ширину 320 px.</p><div class="card-grid"><article class="ui-card"><div class="ui-card__meta"><span class="ui-tag ui-tag--success">Работает</span><span>№ 01</span></div><h3>Локальные переменные</h3><p>Карточка использует значения из семантических токенов и не зависит от оформления родителя.</p><a href="#tags" class="ui-button ui-button--secondary ui-button--sm">Смотреть теги</a></article><article class="ui-card ui-card--featured"><div class="ui-card__meta"><span class="ui-tag ui-tag--warning">Ревью</span><span>№ 02</span></div><h3>Очень длинное название компонента, которое не должно ломать адаптивную сетку</h3><p>При увеличении текста, изменении темы и ширины блока элементы должны переноситься без горизонтальной прокрутки.</p><button class="ui-button ui-button--ghost ui-button--sm" type="button">Подробнее</button></article><article class="ui-card"><div class="ui-card__meta"><span class="ui-tag ui-tag--danger is-danger">Риск</span><span>№ 03</span></div><h3>Вложенное уведомление</h3><p>Проверка конфликта между стилями карточки и вложенного уведомления.</p><div class="ui-alert ui-alert--warning" role="status"><strong>Внимание</strong><p>Вложенный текст не должен наследовать чужие размеры.</p></div></article></div></section>[m
+[32m+[m[32m        <section class="lab-section" id="tags" aria-labelledby="tags-title"><div class="section-heading"><div><span class="eyebrow">COMPONENT 04</span><h2 id="tags-title">Метки статуса</h2></div><span class="ui-tag ui-tag--neutral">неинтерактивные</span></div><div class="sample-panel"><div class="sample-row"><span class="ui-tag ui-tag--neutral">Черновик</span><span class="ui-tag ui-tag--success">Одобрено</span><span class="ui-tag ui-tag--warning">На проверке</span><span class="ui-tag ui-tag--danger is-danger">Отклонено</span></div><p class="mini-note">Метки не являются кнопками: не добавляйте им ложных интерактивных состояний.</p></div></section>[m
+[32m+[m[32m        <section class="lab-section" id="alerts" aria-labelledby="alerts-title"><div class="section-heading"><div><span class="eyebrow">COMPONENT 05</span><h2 id="alerts-title">Уведомления</h2></div><span class="ui-tag ui-tag--neutral">4 роли</span></div><div class="alerts-stack"><div class="ui-alert ui-alert--info" role="status"><div><strong>Информация</strong><p>Новая версия элементов доступна в тестовой среде.</p></div><button class="ui-alert__dismiss" type="button" aria-label="Закрыть уведомление">×</button></div><div class="ui-alert ui-alert--success" role="status"><div><strong>Успешно</strong><p>Изменения сохранены в рабочем пространстве.</p></div><button class="ui-alert__dismiss" type="button" aria-label="Закрыть уведомление">×</button></div><div class="ui-alert ui-alert--warning" role="status"><div><strong>Предупреждение</strong><p>Остались неподтверждённые настройки интерфейса.</p></div><button class="ui-alert__dismiss" type="button" aria-label="Закрыть уведомление">×</button></div><div class="ui-alert ui-alert--danger is-danger" role="alert"><div><strong>Ошибка</strong><p>Каскад переопределил ожидаемое состояние.</p></div><button class="ui-alert__dismiss" type="button" aria-label="Закрыть уведомление">×</button></div></div><button id="restore-alerts" class="ui-button ui-button--secondary ui-button--sm" type="button">Восстановить уведомления</button></section>[m
+[32m+[m[32m        <section class="lab-section" id="switches" aria-labelledby="switches-title"><div class="section-heading"><div><span class="eyebrow">COMPONENT 06</span><h2 id="switches-title">Переключатели</h2></div><span class="ui-tag ui-tag--warning">клавиатура</span></div><div class="settings-list"><label class="ui-switch"><span class="ui-switch__copy"><strong>Системные уведомления</strong><small>Включить обновления о критических событиях</small></span><input id="switch-notifications" type="checkbox" checked><span class="ui-switch__track" aria-hidden="true"><span class="ui-switch__thumb"></span></span></label><label class="ui-switch"><span class="ui-switch__copy"><strong>Автосохранение изменений</strong><small>Применять настройки без подтверждения</small></span><input id="switch-autosave" type="checkbox"><span class="ui-switch__track" aria-hidden="true"><span class="ui-switch__thumb"></span></span></label><label class="ui-switch"><span class="ui-switch__copy"><strong>Заблокированная функция</strong><small>Недоступна по политике компании</small></span><input id="switch-locked" type="checkbox" disabled><span class="ui-switch__track" aria-hidden="true"><span class="ui-switch__thumb"></span></span></label></div><p id="switch-feedback" class="mini-note" role="status">Проверьте Tab и пробел на активных переключателях.</p></section>[m
+[32m+[m[32m        <section class="lab-section" id="dialogs" aria-labelledby="dialogs-title"><div class="section-heading"><div><span class="eyebrow">COMPONENT 07</span><h2 id="dialogs-title">Модальное окно</h2></div><span class="ui-tag ui-tag--neutral">native dialog</span></div><div class="sample-panel"><p>Откройте окно, нажмите Tab, затем Esc. В модальном режиме элементы под окном должны быть неактивны.</p><button class="ui-button ui-button--primary" type="button" data-open-dialog>Открыть окно настроек</button></div></section>[m
+[32m+[m[32m      </div>[m
+[32m+[m[32m    </div>[m
+[32m+[m[32m    <section class="shell incidents" id="incidents"><div class="section-heading"><div><span class="eyebrow">QUALITY ASSURANCE</span><h2>Журнал входящих жалоб</h2></div><span class="ui-tag ui-tag--warning">часть жалоб — симптомы одной причины</span></div><div class="incident-grid"><article><b>UX-141</b><h3>«Опасная» кнопка перезаписала стиль метки</h3><p>После сборки статус в карточке стал выглядеть как кнопка удаления.</p></article><article><b>UX-142</b><h3>На телефоне появился горизонтальный скролл</h3><p>Проблема воспроизводится при 320 px и длинном названии карточки.</p></article><article><b>UX-143</b><h3>Клавиатура не видит переключатель</h3><p>На Tab нельзя перейти к контролу, хотя мышью переключение работает.</p></article><article><b>UX-144</b><h3>Модальное окно не является модальным</h3><p>Можно перейти к элементам страницы, остающимся под диалогом.</p></article></div></section>[m
+[32m+[m[32m    <section class="shell legacy-zone" id="legacy-zone" aria-labelledby="legacy-title"><span class="eyebrow">THIRD-PARTY WIDGET</span><h2 id="legacy-title">Унаследованный виджет подрядчика</h2><p>Этот блок нельзя удалять. После исправления он должен остаться работоспособным и визуально отделённым от новой библиотеки.</p><div class="legacy-widget"><h3>Согласование закупки</h3><p>Устаревший внешний интерфейс: его селекторы конфликтуют с компонентами Atlas UI.</p><button class="legacy-action" type="button">Открыть заявку</button></div></section>[m
+[32m+[m[32m  </main>[m
+[32m+[m[32m  <footer class="site-footer"><div class="shell">ATLAS UI · CSS Architecture Rescue · Учебный проект. Встроенные ошибки введены намеренно.</div></footer>[m
+[32m+[m[32m  <dialog class="ui-dialog" id="settings-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description"><form method="dialog"><div class="ui-dialog__head"><span class="eyebrow">WORKSPACE SETTINGS</span><button class="ui-button ui-button--ghost ui-button--sm" value="cancel" aria-label="Закрыть окно" type="submit">×</button></div><h2 id="dialog-title">Настройка интерфейса</h2><p id="dialog-description">Измените параметры тестовой области и проверьте поведение фокуса.</p><div class="ui-field"><label for="dialog-team">Название команды</label><input id="dialog-team" type="text" value="Frontend Lab"></div><div class="ui-dialog__actions"><button class="ui-button ui-button--secondary" value="cancel">Отмена</button><button class="ui-button ui-button--primary" value="save">Сохранить</button></div></form></dialog>[m
+[32m+[m[32m</body>[m
+[32m+[m[32m</html>[m
+[1mdiff --git a/ARCH06_STUDENTS/project/js/app.js b/ARCH06_STUDENTS/project/js/app.js[m
+[1mnew file mode 100644[m
+[1mindex 0000000..cc6b55c[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/js/app.js[m
+[36m@@ -0,0 +1,47 @@[m
+[32m+[m[32mconst root = document.documentElement;[m
+[32m+[m[32mconst themeToggle = document.querySelector('#theme-toggle');[m
+[32m+[m[32mconst dialog = document.querySelector('#settings-dialog');[m
+[32m+[m
+[32m+[m[32mfunction toggleTheme() {[m
+[32m+[m[32m  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';[m
+[32m+[m[32m  root.dataset.theme = next;[m
+[32m+[m[32m  themeToggle.setAttribute('aria-pressed', String(next === 'dark'));[m
+[32m+[m[32m  themeToggle.textContent = next === 'dark' ? '☀️ Светлая тема' : '🌙 Сменить тему';[m
+[32m+[m[32m}[m
+[32m+[m[32mthemeToggle.addEventListener('click', toggleTheme);[m
+[32m+[m
+[32m+[m[32m// INCIDENT D08: the window is opened, but not in a modal state.[m
+[32m+[m[32mfor (const trigger of document.querySelectorAll('#open-dialog, [data-open-dialog]')) {[m
+[32m+[m[32m  trigger.addEventListener('click', () => dialog.show());[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mconst form = document.querySelector('#demo-form');[m
+[32m+[m[32mfor (const input of form.querySelectorAll('input[required]')) {[m
+[32m+[m[32m  input.addEventListener('blur', () => input.setAttribute('aria-invalid', String(!input.checkValidity())));[m
+[32m+[m[32m  input.addEventListener('input', () => {[m
+[32m+[m[32m    if (input.hasAttribute('aria-invalid')) input.setAttribute('aria-invalid', String(!input.checkValidity()));[m
+[32m+[m[32m  });[m
+[32m+[m[32m}[m
+[32m+[m[32mform.addEventListener('submit', (event) => {[m
+[32m+[m[32m  event.preventDefault();[m
+[32m+[m[32m  let hasErrors = false;[m
+[32m+[m[32m  for (const input of form.querySelectorAll('input[required]')) {[m
+[32m+[m[32m    const invalid = !input.checkValidity();[m
+[32m+[m[32m    input.setAttribute('aria-invalid', String(invalid));[m
+[32m+[m[32m    if (invalid) hasErrors = true;[m
+[32m+[m[32m  }[m
+[32m+[m[32m  document.querySelector('#form-feedback').textContent = hasErrors ? 'Исправьте поля формы.' : 'Данные прошли проверку.';[m
+[32m+[m[32m});[m
+[32m+[m
+[32m+[m[32mconst alerts = document.querySelector('.alerts-stack');[m
+[32m+[m[32mconst initialAlerts = alerts.innerHTML;[m
+[32m+[m[32malerts.addEventListener('click', (event) => {[m
+[32m+[m[32m  const dismiss = event.target.closest('.ui-alert__dismiss');[m
+[32m+[m[32m  if (dismiss) dismiss.closest('.ui-alert')?.remove();[m
+[32m+[m[32m});[m
+[32m+[m[32mdocument.querySelector('#restore-alerts').addEventListener('click', () => { alerts.innerHTML = initialAlerts; });[m
+[32m+[m[32mfor (const input of document.querySelectorAll('.ui-switch input')) {[m
+[32m+[m[32m  input.addEventListener('change', () => {[m
+[32m+[m[32m    document.querySelector('#switch-feedback').textContent = `${input.closest('.ui-switch').querySelector('strong').textContent}: ${input.checked ? 'включено' : 'выключено'}`;[m
+[32m+[m[32m  });[m
+[32m+[m[32m}[m
+[1mdiff --git a/ARCH06_STUDENTS/project/package.json b/ARCH06_STUDENTS/project/package.json[m
+[1mnew file mode 100644[m
+[1mindex 0000000..92ed7fe[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/package.json[m
+[36m@@ -0,0 +1,14 @@[m
+[32m+[m[32m{[m
+[32m+[m[32m  "name": "atlas-ui-css-architecture-rescue",[m
+[32m+[m[32m  "private": true,[m
+[32m+[m[32m  "type": "module",[m
+[32m+[m[32m  "version": "0.6.0",[m
+[32m+[m[32m  "description": "Advanced CSS architecture lab; intentionally broken baseline",[m
+[32m+[m[32m  "scripts": {[m
+[32m+[m[32m    "dev": "node server.mjs",[m
+[32m+[m[32m    "test": "node --test tests/architecture.test.mjs",[m
+[32m+[m[32m    "test:e2e": "playwright test",[m
+[32m+[m[32m    "test:all": "npm test && npm run test:e2e"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  "engines": { "node": ">=18" }[m
+[32m+[m[32m}[m
+[1mdiff --git a/ARCH06_STUDENTS/project/playwright.config.js b/ARCH06_STUDENTS/project/playwright.config.js[m
+[1mnew file mode 100644[m
+[1mindex 0000000..43df944[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/playwright.config.js[m
+[36m@@ -0,0 +1,9 @@[m
+[32m+[m[32m// Optional advanced browser verification. Run after: npm i -D @playwright/test[m
+[32m+[m[32mexport default {[m
+[32m+[m[32m  testDir: './tests/browser',[m
+[32m+[m[32m  timeout: 30000,[m
+[32m+[m[32m  fullyParallel: false,[m
+[32m+[m[32m  use: { baseURL: 'http://127.0.0.1:5173', browserName: 'chromium', headless: true },[m
+[32m+[m[32m  webServer: { command: 'npm run dev', url: 'http://127.0.0.1:5173', reuseExistingServer: true, timeout: 15000 },[m
+[32m+[m[32m  reporter: 'list'[m
+[32m+[m[32m};[m
+[1mdiff --git a/ARCH06_STUDENTS/project/reference/README.txt b/ARCH06_STUDENTS/project/reference/README.txt[m
+[1mnew file mode 100644[m
+[1mindex 0000000..7f069e9[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/reference/README.txt[m
+[36m@@ -0,0 +1 @@[m
+[32m+[m[32mЭталонные изображения показывают один из возможных результатов. Не копируйте код: изучите симптом и сформулируйте своё архитектурное решение.[m
+[1mdiff --git a/ARCH06_STUDENTS/project/reference/solved_dark_1440.png b/ARCH06_STUDENTS/project/reference/solved_dark_1440.png[m
+[1mnew file mode 100644[m
+[1mindex 0000000..d6acfaf[m
+Binary files /dev/null and b/ARCH06_STUDENTS/project/reference/solved_dark_1440.png differ
+[1mdiff --git a/ARCH06_STUDENTS/project/reference/solved_light_1440.png b/ARCH06_STUDENTS/project/reference/solved_light_1440.png[m
+[1mnew file mode 100644[m
+[1mindex 0000000..b7173f7[m
+Binary files /dev/null and b/ARCH06_STUDENTS/project/reference/solved_light_1440.png differ
+[1mdiff --git a/ARCH06_STUDENTS/project/reference/solved_light_375.png b/ARCH06_STUDENTS/project/reference/solved_light_375.png[m
+[1mnew file mode 100644[m
+[1mindex 0000000..7012585[m
+Binary files /dev/null and b/ARCH06_STUDENTS/project/reference/solved_light_375.png differ
+[1mdiff --git a/ARCH06_STUDENTS/project/reports/ADR_TEMPLATE.md b/ARCH06_STUDENTS/project/reports/ADR_TEMPLATE.md[m
+[1mnew file mode 100644[m
+[1mindex 0000000..f5dd16b[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/reports/ADR_TEMPLATE.md[m
+[36m@@ -0,0 +1,33 @@[m
+[32m+[m[32m# ADR-001. Управление приоритетами каскада[m
+[32m+[m
+[32m+[m[32m**Статус:** принято / отклонено · **Дата:** _____[m
+[32m+[m
+[32m+[m[32m## Контекст[m
+[32m+[m
+[32m+[m[32mКакие команды/слои совместно пишут CSS? Какие два конкретных конфликта мы видели в DevTools?[m
+[32m+[m
+[32m+[m[32m## Рассмотренные варианты[m
+[32m+[m
+[32m+[m[32m| Альтернатива | Плюсы | Риски | Почему выбрали или отклонили |[m
+[32m+[m[32m|---|---|---|---|[m
+[32m+[m[32m| A. Всё в одном CSS-файле | | | |[m
+[32m+[m[32m| B. БЭМ + регламент селекторов | | | |[m
+[32m+[m[32m| C. @layer + токены + контракт компонента | | | |[m
+[32m+[m[32m| D. Только CSS Modules | | | |[m
+[32m+[m
+[32m+[m[32m## Решение[m
+[32m+[m
+[32m+[m[32mПорядок слоёв: _____.[m
+[32m+[m[32mПринцип специфичности: _____.[m
+[32m+[m[32mПубличные классы и модификаторы: _____.[m
+[32m+[m[32mЗависимость от селекторов родителя: _____.[m
+[32m+[m[32mТретий party CSS: _____.[m
+[32m+[m
+[32m+[m[32m## Последствия и риски[m
+[32m+[m
+[32m+[m[32mЧто будет при подключении ещё одной команды или библиотеки? Как обнаружить регрессию?[m
+[32m+[m
+[32m+[m[32m## Два контрпримера[m
+[32m+[m
+[32m+[m[32m1. Почему добавление !important не является решением проблемы? _____[m
+[32m+[m[32m2. Где одного @layer недостаточно? _____[m
+[1mdiff --git a/ARCH06_STUDENTS/project/reports/AUDIT_TEMPLATE.md b/ARCH06_STUDENTS/project/reports/AUDIT_TEMPLATE.md[m
+[1mnew file mode 100644[m
+[1mindex 0000000..7c4c99b[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/reports/AUDIT_TEMPLATE.md[m
+[36m@@ -0,0 +1,36 @@[m
+[32m+[m[32m# 01. Аудит CSS-архитектуры[m
+[32m+[m
+[32m+[m[32mАвтор / группа: _____ · Репозиторий: _____ · Commit до правок: _____[m
+[32m+[m
+[32m+[m[32m## Гипотеза о причине (до изменения кода)[m
+[32m+[m
+[32m+[m[32mОпишите, почему после интеграции vendor.css перестали работать стили. Что именно решает @layer, а чего не решает?[m
+[32m+[m
+[32m+[m[32m## Инвентаризация дефектов (минимум 12 доказанных причин)[m
+[32m+[m
+[32m+[m[32m| ID | Симптом и шаги воспроизведения | Файл:строка | Применённое правило и выигравший каскад | Первопричина | Минимальное исправление | Регрессионный тест |[m
+[32m+[m[32m|---|---|---|---|---|---|---|[m
+[32m+[m[32m| A-01 |  |  |  |  |  |  |[m
+[32m+[m[32m| A-02 |  |  |  |  |  |  |[m
+[32m+[m[32m| A-03 |  |  |  |  |  |  |[m
+[32m+[m[32m| A-04 |  |  |  |  |  |  |[m
+[32m+[m[32m| A-05 |  |  |  |  |  |  |[m
+[32m+[m[32m| A-06 |  |  |  |  |  |  |[m
+[32m+[m[32m| A-07 |  |  |  |  |  |  |[m
+[32m+[m[32m| A-08 |  |  |  |  |  |  |[m
+[32m+[m[32m| A-09 |  |  |  |  |  |  |[m
+[32m+[m[32m| A-10 |  |  |  |  |  |  |[m
+[32m+[m[32m| A-11 |  |  |  |  |  |  |[m
+[32m+[m[32m| A-12 |  |  |  |  |  |  |[m
+[32m+[m
+[32m+[m[32m## Три трассировки каскада[m
+[32m+[m
+[32m+[m[32mДля каждой: **элемент → CSS-свойство → кандидаты с происхождением/важностью/слоем/специфичностью/порядком → победившее правило**.[m
+[32m+[m
+[32m+[m[32m1. primary button в legacy workbench: _____[m
+[32m+[m[32m2. danger tag во вложенной карточке: _____[m
+[32m+[m[32m3. input с required до взаимодействия: _____[m
+[32m+[m
+[32m+[m[32m## Вывод[m
+[32m+[m
+[32m+[m[32mЧто оказалось проблемой архитектуры, а что поведением JS/семантикой? _____[m
+[1mdiff --git a/ARCH06_STUDENTS/project/reports/MATRIX_TEMPLATE.csv b/ARCH06_STUDENTS/project/reports/MATRIX_TEMPLATE.csv[m
+[1mnew file mode 100644[m
+[1mindex 0000000..9b93cc6[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/reports/MATRIX_TEMPLATE.csv[m
+[36m@@ -0,0 +1,15 @@[m
+[32m+[m[32mКомпонент;Вариант;Состояние;Тема;Ширина_px;Ожидаемое поведение;Факт_до;Факт_после;Статус_OK_FAIL;Доказательство[m
+[32m+[m[32mbutton;primary;default;light;1440;;;;;[m
+[32m+[m[32mbutton;primary;focus-visible;dark;375;;;;;[m
+[32m+[m[32mbutton;danger;hover;light;768;;;;;[m
+[32m+[m[32mbutton;secondary;disabled;dark;320;;;;;[m
+[32m+[m[32mfield;email;untouched-invalid;light;1440;;;;;[m
+[32m+[m[32mfield;email;invalid-after-blur;dark;375;;;;;[m
+[32m+[m[32mcard;featured;long-text;light;320;;;;;[m
+[32m+[m[32mcard;default;nested-alert;dark;375;;;;;[m
+[32m+[m[32mtag;danger;static;light;375;;;;;[m
+[32m+[m[32malert;warning;dark-contrast;dark;375;;;;;[m
+[32m+[m[32mswitch;enabled;keyboard-space;light;375;;;;;[m
+[32m+[m[32mswitch;disabled;tab-skip;dark;375;;;;;[m
+[32m+[m[32mdialog;open;modal-focus;light;1024;;;;;[m
+[32m+[m[32mdialog;closed;escape-focus-return;dark;375;;;;;[m
+[1mdiff --git a/ARCH06_STUDENTS/project/reports/REGRESSION_TEMPLATE.md b/ARCH06_STUDENTS/project/reports/REGRESSION_TEMPLATE.md[m
+[1mnew file mode 100644[m
+[1mindex 0000000..a002f6c[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/reports/REGRESSION_TEMPLATE.md[m
+[36m@@ -0,0 +1,32 @@[m
+[32m+[m[32m# 04. Регрессионный отчёт[m
+[32m+[m
+[32m+[m[32m## Сборка и окружение[m
+[32m+[m
+[32m+[m[32mNode: ____ · Browser/version: ____ · Commit: ____[m
+[32m+[m
+[32m+[m[32m## Тестирование[m
+[32m+[m
+[32m+[m[32m- `npm test`: __ / 18 пройдено.[m
+[32m+[m[32m- `npm run test:e2e`: __ / 6 пройдено (или обоснованная ручная проверка).[m
+[32m+[m[32m- 320 / 375 / 768 / 1024 / 1440 / 1920 px: ______[m
+[32m+[m[32m- light / dark / reduced-motion / Tab / Shift+Tab / Space / Enter / Escape: ______[m
+[32m+[m[32m- Нет глобального горизонтального скролла: ______[m
+[32m+[m[32m- Сторонний виджет сохранён и не влияет на библиотеку: ______[m
+[32m+[m
+[32m+[m[32m## Доказательства[m
+[32m+[m
+[32m+[m[32m| Проверка | Команда/сценарий | Результат | Скриншот/ссылка |[m
+[32m+[m[32m|---|---|---|---|[m
+[32m+[m[32m| Контраст уведомлений | | | |[m
+[32m+[m[32m| Фокус переключателя | | | |[m
+[32m+[m[32m| Действительно модальное окно | | | |[m
+[32m+[m[32m| Контракт кнопки | | | |[m
+[32m+[m[32m| Длинный текст карточки | | | |[m
+[32m+[m
+[32m+[m[32m## Известные ограничения[m
+[32m+[m
+[32m+[m[32mТри честно указанных компромисса и планы улучшения: ______[m
+[32m+[m
+[32m+[m[32m## До/после[m
+[32m+[m
+[32m+[m[32mНаиболее показательный дефект, diff и объяснение: ______[m
+[1mdiff --git a/ARCH06_STUDENTS/project/reports/screenshots/after/.gitkeep b/ARCH06_STUDENTS/project/reports/screenshots/after/.gitkeep[m
+[1mnew file mode 100644[m
+[1mindex 0000000..e69de29[m
+[1mdiff --git a/ARCH06_STUDENTS/project/reports/screenshots/before/.gitkeep b/ARCH06_STUDENTS/project/reports/screenshots/before/.gitkeep[m
+[1mnew file mode 100644[m
+[1mindex 0000000..e69de29[m
+[1mdiff --git a/ARCH06_STUDENTS/project/scenario-changes.md b/ARCH06_STUDENTS/project/scenario-changes.md[m
+[1mnew file mode 100644[m
+[1mindex 0000000..af02e0a[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/scenario-changes.md[m
+[36m@@ -0,0 +1,31 @@[m
+[32m+[m[32m# Конверты стресс-теста: задания без предварительного решения[m
+[32m+[m
+[32m+[m[32mПреподаватель/рецензент выбирает один конверт. На выполнение 15–20 минут. Допускается работа только в исходниках без отключения тестов. Для сдачи нужны commit/diff, короткое объяснение каскада и повторный прогон проверок.[m
+[32m+[m
+[32m+[m[32m## Конверт A. Новый статус «Приостановлено»[m
+[32m+[m
+[32m+[m[32mДобавьте `ui-tag--paused` и `ui-alert--paused` с единым семантическим цветом в обеих темах. Нельзя делать один глобальный `.is-paused`, который задаёт background всем семействам. Доказать независимость двух компонентов.[m
+[32m+[m
+[32m+[m[32m## Конверт B. Большой текст[m
+[32m+[m
+[32m+[m[32mЗаказчик включил локализацию: текст в первой карточке стал длиной 200 символов без пробелов, а текст кнопки — до 100 символов. Проверить 320/375 px и отсутствие горизонтального overflow. Изменить только минимально необходимые стили.[m
+[32m+[m
+[32m+[m[32m## Конверт C. Кнопка на всю ширину карточки[m
+[32m+[m
+[32m+[m[32mПо мобильному макету кнопка внутри `.ui-card` должна иметь 100% ширины при размере контейнера до 400 px и оставаться auto при остальных размерах. Не менять кнопки вне карточки. Желательно использовать контейнерный запрос, обосновать альтернативу.[m
+[32m+[m
+[32m+[m[32m## Конверт D. Чужой stylesheet v2[m
+[32m+[m
+[32m+[m[32mИнтегратор принёс новый файл со стилем `.ui-button { border-radius: 0; }`. Включите его так, чтобы новая библиотека сохранила свой контракт, а внешняя панель имела свой вид. Запрещено удалять новый CSS; обоснуйте слой, область и приоритет.[m
+[32m+[m
+[32m+[m[32m## Конверт E. Смена роли токена[m
+[32m+[m
+[32m+[m[32mДизайнер меняет акцент и поверхности в тёмной теме. Внесите изменение только в таблицу токенов, без правок во всех семи компонентах. Проверьте контраст текста и disabled/focus states.[m
+[32m+[m
+[32m+[m[32m## Конверт F. Режим reduced-motion[m
+[32m+[m
+[32m+[m[32mДобавьте в карточки плавное движение при hover, но пользователи с prefers-reduced-motion: reduce должны видеть неподвижный вариант. Докажите выполнение через DevTools Rendering/браузерный тест.[m
+[32m+[m
+[32m+[m[32m## Конверт G. Дополнительная вложенность[m
+[32m+[m
+[32m+[m[32mВ карточку с уведомлением добавьте вторую вложенную карточку. Объясните, какие стили внешней карточки имеют право воздействовать на внутреннюю, а какие нарушают контракт. Доработайте селекторы, если необходимо.[m
+[1mdiff --git a/ARCH06_STUDENTS/project/scenario-notes.md b/ARCH06_STUDENTS/project/scenario-notes.md[m
+[1mnew file mode 100644[m
+[1mindex 0000000..b1abef5[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/scenario-notes.md[m
+[36m@@ -0,0 +1,29 @@[m
+[32m+[m[32m# Брифинг: merge incident ARCH-07[m
+[32m+[m
+[32m+[m[32mДве команды объединили интерфейс «Atlas UI» с подрядным виджетом. Продуктовая команда требует оставить пользовательский сценарий и весь набор семейств компонентов.[m
+[32m+[m
+[32m+[m[32m## Роли[m
+[32m+[m
+[32m+[m[32m- Frontend Architect: отвечает за план слоёв, границы компонентов, документ ADR.[m
+[32m+[m[32m- Debug Investigator: проводит DevTools-трассировки cascade/layers/computed.[m
+[32m+[m[32m- A11y & QA Engineer: проверяет клавиатуру, темы, viewport, регрессии и тесты.[m
+[32m+[m
+[32m+[m[32mВсе три роли могут быть выполнены одним студентом. В командах рекомендуется смена ролей каждые 40 минут.[m
+[32m+[m
+[32m+[m[32m## Изменения, которые запрещено применять как «решение»[m
+[32m+[m
+[32m+[m[32m- удалить `legacy.css` и `legacy-widget`, чтобы конфликты исчезли;[m
+[32m+[m[32m- скрыть горизонтальный overflow у `body` без исправления размеров;[m
+[32m+[m[32m- добавить новые `!important`, многократные ID в селекторах;[m
+[32m+[m[32m- отключить тесты/валидацию/состояния компонентов;[m
+[32m+[m[32m- сделать `display:none` для checkbox переключателя;[m
+[32m+[m[32m- переписать приложение на сторонний UI framework, исключив разбор каскада;[m
+[32m+[m[32m- молча менять формулировки критериев приёмки.[m
+[32m+[m
+[32m+[m[32m## Независимое изменение на защите[m
+[32m+[m
+[32m+[m[32mПреподаватель выбирает одну задачу: новый тип опасной метки; внешний контейнер с другим font-size; изменение порядка слоёв с анализом; 100% ширина кнопки только в карточке на 375px; размер уведомлений в тёмной теме; переключатель, управляемый только клавиатурой; новый статус для карточки; принудительный reduced-motion.[m
+[32m+[m
+[32m+[m[32m## Важные термины[m
+[32m+[m
+[32m+[m[32m`@layer`, normal/important origin, specificity, `:where()`, `:is()`, `:has()`, component contract, regression test, native `disabled`, `focus-visible`, semantic tokens, vendor isolation.[m
+[1mdiff --git a/ARCH06_STUDENTS/project/server.mjs b/ARCH06_STUDENTS/project/server.mjs[m
+[1mnew file mode 100644[m
+[1mindex 0000000..2e2ae54[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/server.mjs[m
+[36m@@ -0,0 +1,21 @@[m
+[32m+[m[32m/* Tiny zero-dependency development server. Node.js 18+ */[m
+[32m+[m[32mimport { createServer } from 'node:http';[m
+[32m+[m[32mimport { readFile, stat } from 'node:fs/promises';[m
+[32m+[m[32mimport { resolve, dirname, extname, sep } from 'node:path';[m
+[32m+[m[32mimport { fileURLToPath } from 'node:url';[m
+[32m+[m[32mconst root = dirname(fileURLToPath(import.meta.url));[m
+[32m+[m[32mconst mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.txt':'text/plain; charset=utf-8' };[m
+[32m+[m[32mconst server = createServer(async (req, res) => {[m
+[32m+[m[32m  try {[m
+[32m+[m[32m    const route = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);[m
+[32m+[m[32m    const target = resolve(root, '.' + (route === '/' ? '/index.html' : route));[m
+[32m+[m[32m    if (target !== root && !target.startsWith(root + sep)) { res.writeHead(403); res.end('Forbidden'); return; }[m
+[32m+[m[32m    const details = await stat(target);[m
+[32m+[m[32m    if (!details.isFile()) throw new Error('Not a file');[m
+[32m+[m[32m    const body = await readFile(target);[m
+[32m+[m[32m    res.writeHead(200, { 'Content-Type': mime[extname(target)] ?? 'application/octet-stream', 'X-Content-Type-Options': 'nosniff' });[m
+[32m+[m[32m    res.end(body);[m
+[32m+[m[32m  } catch { res.writeHead(404); res.end('Not found'); }[m
+[32m+[m[32m});[m
+[32m+[m[32mconst port = Number(process.env.PORT || 5173);[m
+[32m+[m[32mserver.listen(port, '127.0.0.1', () => { process.stdout.write(`Atlas UI → http://127.0.0.1:${port}\n`); });[m
+[1mdiff --git a/ARCH06_STUDENTS/project/tests/architecture.test.mjs b/ARCH06_STUDENTS/project/tests/architecture.test.mjs[m
+[1mnew file mode 100644[m
+[1mindex 0000000..da0635b[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/tests/architecture.test.mjs[m
+[36m@@ -0,0 +1,72 @@[m
+[32m+[m[32mimport test from 'node:test';[m
+[32m+[m[32mimport assert from 'node:assert/strict';[m
+[32m+[m[32mimport { readFileSync } from 'node:fs';[m
+[32m+[m[32mconst read = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');[m
+[32m+[m[32mconst cssFiles = ['css/app.css', 'css/tokens.css', 'css/base.css', 'css/components.css', 'css/states.css', 'css/utilities.css', 'css/legacy.css'];[m
+[32m+[m[32mconst combined = cssFiles.map(read).join('\n');[m
+[32m+[m[32mconst components = read('css/components.css');[m
+[32m+[m[32mconst states = read('css/states.css');[m
+[32m+[m[32mconst legacy = read('css/legacy.css');[m
+[32m+[m[32mconst html = read('index.html');[m
+[32m+[m
+[32m+[m[32mtest('01 — порядок слоёв объявлен явно', () => {[m
+[32m+[m[32m  assert.match(read('css/app.css'), /@layer\s+reset\s*,\s*legacy\s*,\s*tokens\s*,\s*base\s*,\s*components\s*,\s*states\s*,\s*utilities\s*;/);[m
+[32m+[m[32m});[m
+[32m+[m[32mtest('02 — унаследованные стили импортированы в legacy-слой', () => {[m
+[32m+[m[32m  assert.match(read('css/app.css'), /@import\s+url\(['"]\.\/legacy\.css['"]\)\s+layer\(legacy\)/);[m
+[32m+[m[32m});[m
+[32m+[m[32mtest('03 — архитектура не использует !important', () => {[m
+[32m+[m[32m  assert.equal(/!important\b/i.test(combined), false, 'Найдены !important в одном из CSS-файлов');[m
+[32m+[m[32m});[m
+[32m+[m[32mtest('04 — модальное окно открывается через showModal()', () => {[m
+[32m+[m[32m  assert.match(read('js/app.js'), /\.showModal\s*\(/);[m
+[32m+[m[32m  assert.doesNotMatch(read('js/app.js'), /\.show\s*\(/);[m
+[32m+[m[32m});[m
+[32m+[m[32mtest('05 — состояния focus-visible описаны для кнопки и переключателя', () => {[m
+[32m+[m[32m  assert.match(states + '\n' + components, /\.ui-button:focus-visible\b/);[m
+[32m+[m[32m  assert.match(states + '\n' + components, /\.ui-switch\s+input:focus-visible\b/);[m
+[32m+[m[32m});[m
+[32m+[m[32mtest('06 — переключатель не скрыт через display:none', () => {[m
+[32m+[m[32m  assert.doesNotMatch(components, /\.ui-switch\s+input\s*\{[^}]*display\s*:\s*none/is);[m
+[32m+[m[32m  assert.match(components, /\.ui-switch\s+input\s*\{[^}]*position\s*:\s*absolute/is);[m
+[32m+[m[32m});[m
+[32m+[m[32mtest('07 — визуальные стили компонентов зависят от токенов, не от жёстких hex', () => {[m
+[32m+[m[32m  assert.doesNotMatch(components + '\n' + states, /#[0-9a-f]{3,8}\b/i);[m
+[32m+[m[32m});[m
+[32m+[m[32mtest('08 — глобальный .is-danger не должен перезаписывать разные компоненты', () => {[m
+[32m+[m[32m  assert.doesNotMatch(states + '\n' + legacy, /(^|\n)\s*\.is-danger\s*\{/m);[m
+[32m+[m[32m});[m
+[32m+[m[32mtest('09 — ошибки поля показываются по aria-invalid, не сразу по :invalid', () => {[m
+[32m+[m[32m  assert.match(states, /\.ui-field:has\(input\[aria-invalid=['"]true['"]\]\)/);[m
+[32m+[m[32m  assert.doesNotMatch(states, /\.ui-field:has\(input:invalid\)/);[m
+[32m+[m[32m});[m
+[32m+[m[32mtest('10 — компонентные CSS не содержат фиксированных мобильных min-width', () => {[m
+[32m+[m[32m  assert.doesNotMatch(components, /min-width\s*:\s*(?:20|22)rem/);[m
+[32m+[m[32m});[m
+[32m+[m[32mtest('11 — кнопка имеет один базовый блок .ui-button', () => {[m
+[32m+[m[32m  assert.equal((components.match(/(^|\n)\s*\.ui-button\s*\{/g) || []).length, 1);[m
+[32m+[m[32m});[m
+[32m+[m[32mtest('12 — предусмотрен режим reduced motion', () => {[m
+[32m+[m[32m  assert.match(states + '\n' + components + '\n' + read('css/utilities.css'), /prefers-reduced-motion\s*:\s*reduce/);[m
+[32m+[m[32m});[m
+[32m+[m[32mtest('13 — отсутствует опасный :is со смешанным ID и классом', () => {[m
+[32m+[m[32m  assert.doesNotMatch(states + '\n' + components, /:is\([^)]*#[a-z]/i);[m
+[32m+[m[32m});[m
+[32m+[m[32mtest('14 — нативные disabled атрибуты присутствуют', () => {[m
+[32m+[m[32m  assert.match(html, /<button[^>]*disabled/);[m
+[32m+[m[32m  assert.match(html, /<input[^>]*disabled/);[m
+[32m+[m[32m});[m
+[32m+[m[32mtest('15 — все семь семейств представлены на стенде', () => {[m
+[32m+[m[32m  for (const name of ['ui-button', 'ui-field', 'ui-card', 'ui-tag', 'ui-alert', 'ui-switch', 'ui-dialog']) {[m
+[32m+[m[32m    assert.ok(html.includes(name), `Нет компонента ${name}`);[m
+[32m+[m[32m  }[m
+[32m+[m[32m});[m
+[32m+[m[32mtest('16 — диалог имеет доступное имя', () => {[m
+[32m+[m[32m  assert.match(html, /<dialog[^>]*aria-labelledby=['"]dialog-title['"]/);[m
+[32m+[m[32m});[m
+[32m+[m[32mtest('17 — модификаторы риска не зависят от служебного .is-danger', () => {[m
+[32m+[m[32m  assert.doesNotMatch(html, /class=['"][^'"]*\bis-danger\b/);[m
+[32m+[m[32m});[m
+[32m+[m[32mtest('18 — провайдерские селекторы не нацелены на библиотеку и глобальные html-элементы', () => {[m
+[32m+[m[32m  assert.doesNotMatch(legacy, /(^|\n)\s*(?:#workbench|button\s*\{|input\s*\{|\.ui-card|\.ui-button)/m);[m
+[32m+[m[32m});[m
+[1mdiff --git a/ARCH06_STUDENTS/project/tests/browser/ui.spec.js b/ARCH06_STUDENTS/project/tests/browser/ui.spec.js[m
+[1mnew file mode 100644[m
+[1mindex 0000000..8ed41fa[m
+[1m--- /dev/null[m
+[1m+++ b/ARCH06_STUDENTS/project/tests/browser/ui.spec.js[m
+[36m@@ -0,0 +1,59 @@[m
+[32m+[m[32mimport { test, expect } from '@playwright/test';[m
+[32m+[m
+[32m+[m[32mtest('native dialog is truly modal and Escape restores focus', async ({ page }) => {[m
+[32m+[m[32m  await page.goto('/');[m
+[32m+[m[32m  const trigger = page.locator('#open-dialog');[m
+[32m+[m[32m  await trigger.click();[m
+[32m+[m[32m  const dialog = page.locator('#settings-dialog');[m
+[32m+[m[32m  await expect(dialog).toBeVisible();[m
+[32m+[m[32m  expect(await dialog.evaluate((node) => node.matches(':modal'))).toBe(true);[m
+[32m+[m[32m  await page.keyboard.press('Escape');[m
+[32m+[m[32m  await expect(dialog).toBeHidden();[m
+[32m+[m[32m  await expect(trigger).toBeFocused();[m
+[32m+[m[32m});[m
+[32m+[m
+[32m+[m[32mtest('switch is keyboard reachable and Space toggles it', async ({ page }) => {[m
+[32m+[m[32m  await page.goto('/');[m
+[32m+[m[32m  const control = page.locator('#switch-autosave');[m
+[32m+[m[32m  await control.focus();[m
+[32m+[m[32m  await expect(control).toBeFocused();[m
+[32m+[m[32m  await page.keyboard.press('Space');[m
+[32m+[m[32m  await expect(control).toBeChecked();[m
+[32m+[m[32m});[m
+[32m+[m
+[32m+[m[32mtest('field does not display error before user interacts', async ({ page }) => {[m
+[32m+[m[32m  await page.goto('/');[m
+[32m+[m[32m  const field = page.locator('#user-email');[m
+[32m+[m[32m  const borderColorBefore = await field.evaluate(el => getComputedStyle(el).borderColor);[m
+[32m+[m[32m  await field.focus();[m
+[32m+[m[32m  await field.blur();[m
+[32m+[m[32m  await expect(field).toHaveAttribute('aria-invalid', 'true');[m
+[32m+[m[32m  const borderColorAfter = await field.evaluate(el => getComputedStyle(el).borderColor);[m
+[32m+[m[32m  expect(borderColorAfter).not.toBe(borderColorBefore);[m
+[32m+[m[32m});[m
+[32m+[m
+[32m+[m[32mtest('no horizontal viewport overflow at 320, 375, 768, 1024, 1440, 1920', async ({ page }) => {[m
+[32m+[m[32m  for (const width of [320, 375, 768, 1024, 1440, 1920]) {[m
+[32m+[m[32m    await page.setViewportSize({ width, height: 850 });[m
+[32m+[m[32m    await page.goto('/');[m
+[32m+[m[32m    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);[m
+[32m+[m[32m    expect(overflow, `Overflow at ${width}px`).toBe(false);[m
+[32m+[m[32m  }[m
+[32m+[m[32m});[m
+[32m+[m
+[32m+[m[32mtest('primary button uses theme tokens', async ({ page }) => {[m
+[32m+[m[32m  await page.goto('/');[m
+[32m+[m[32m  const button = page.locator('#buttons .ui-button--primary').first();[m
+[32m+[m[32m  const light = await button.evaluate(el => getComputedStyle(el).backgroundColor);[m
+[32m+[m[32m  await page.locator('#theme-toggle').click();[m
+[32m+[m[32m  await expect.poll(() => button.evaluate(el => getComputedStyle(el).backgroundColor)).not.toBe(light);[m
+[32m+[m[32m});[m
+[32m+[m
+[32m+[m[32mtest('alert is dismissible and restore action works', async ({ page }) => {[m
+[32m+[m[32m  await page.goto('/');[m
+[32m+[m[32m  await expect(page.locator('.alerts-stack > .ui-alert')).toHaveCount(4);[m
+[32m+[m[32m  await page.locator('.alerts-stack .ui-alert__dismiss').first().click();[m
+[32m+[m[32m  await expect(page.locator('.alerts-stack > .ui-alert')).toHaveCount(3);[m
+[32m+[m[32m  await page.locator('#restore-alerts').click();[m
+[32m+[m[32m  await expect(page.locator('.alerts-stack > .ui-alert')).toHaveCount(4);[m
+[32m+[m[32m});[m
+[1mdiff --git "a/ARCH06_STUDENTS/\320\234\320\260\321\202\320\265\321\200\320\270\320\260\320\273\321\213/01_\320\233\320\265\320\272\321\206\320\270\321\217_\320\232\320\276\320\274\320\277\320\276\320\275\320\265\320\275\321\202\320\275\321\213\320\271_CSS.docx" "b/ARCH06_STUDENTS/\320\234\320\260\321\202\320\265\321\200\320\270\320\260\320\273\321\213/01_\320\233\320\265\320\272\321\206\320\270\321\217_\320\232\320\276\320\274\320\277\320\276\320\275\320\265\320\275\321\202\320\275\321\213\320\271_CSS.docx"[m
+[1mnew file mode 100644[m
+[1mindex 0000000..635e980[m
