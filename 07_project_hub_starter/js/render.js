@@ -54,12 +54,11 @@ function renderStats() {
 }
 
 function renderToolbar() {
-  if (document.activeElement !== els.query) {
+  // Keep typing caret stable, but always mirror filter and non-focused search.
+  if (document.activeElement !== els.query || els.query.value === state.query) {
     els.query.value = state.query;
   }
-  if (document.activeElement !== els.filter) {
-    els.filter.value = state.filter;
-  }
+  els.filter.value = state.filter;
 }
 
 function createCard(project) {

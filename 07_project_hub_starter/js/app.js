@@ -165,6 +165,8 @@ function bindEvents() {
 
   els.reset.addEventListener('click', () => {
     resetFilters();
+    els.query.value = '';
+    els.filter.value = 'all';
     render();
   });
 
