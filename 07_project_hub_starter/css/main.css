@@ -167,6 +167,13 @@ label {
   margin: var(--space) 0 0;
 }
 
+#undo {
+  margin-top: 8px;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+
 .warning {
   padding: 10px 12px;
   border-radius: 8px;

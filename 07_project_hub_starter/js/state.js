@@ -6,6 +6,7 @@ export const state = {
   phase: 'loading',
   message: '',
   warning: '',
+  lastDeleted: null,
 };
 
 const VALID_STATUSES = new Set(['new', 'in_progress', 'done']);
@@ -90,6 +91,7 @@ export function setWarning(warning = '') {
 
 export function setProjects(projects) {
   state.projects = Array.isArray(projects) ? projects : [];
+  state.lastDeleted = null;
 }
 
 export function addProject(title, description) {
@@ -137,5 +139,25 @@ export function removeProject(id) {
   if (index === -1) return null;
   const removed = state.projects[index];
   state.projects = state.projects.filter((project) => project.id !== id);
+  state.lastDeleted = {project: {...removed}, index};
   return removed;
+}
+
+export function undoLastDeletion() {
+  if (!state.lastDeleted) return false;
+  const {project, index} = state.lastDeleted;
+  if (state.projects.some((item) => item.id === project.id)) {
+    state.lastDeleted = null;
+    return false;
+  }
+  const next = [...state.projects];
+  const insertAt = Math.min(Math.max(index, 0), next.length);
+  next.splice(insertAt, 0, {...project});
+  state.projects = next;
+  state.lastDeleted = null;
+  return true;
+}
+
+export function clearLastDeleted() {
+  state.lastDeleted = null;
 }

@@ -13,6 +13,7 @@ const els = {
   message: document.getElementById('message'),
   retry: document.getElementById('retry'),
   reset: document.getElementById('reset'),
+  undo: document.getElementById('undo'),
   projects: document.getElementById('projects'),
   query: document.getElementById('query'),
   filter: document.getElementById('filter'),
@@ -104,11 +105,13 @@ function renderMessages(visibleCount) {
 
   els.retry.hidden = true;
   els.reset.hidden = true;
+  els.undo.hidden = !state.lastDeleted;
 
   if (state.phase === 'loading') {
     els.message.hidden = false;
     els.message.textContent = state.message || 'Загрузка проектов…';
     els.projects.replaceChildren();
+    els.undo.hidden = true;
     return;
   }
 
@@ -117,12 +120,15 @@ function renderMessages(visibleCount) {
     els.message.textContent = state.message || 'Не удалось загрузить данные.';
     els.retry.hidden = false;
     els.projects.replaceChildren();
+    els.undo.hidden = true;
     return;
   }
 
   if (state.projects.length === 0) {
     els.message.hidden = false;
-    els.message.textContent = 'Пока нет проектов. Создайте первый.';
+    els.message.textContent = state.lastDeleted
+      ? 'Проект удалён. Можно отменить удаление.'
+      : 'Пока нет проектов. Создайте первый.';
     return;
   }
 
@@ -130,6 +136,12 @@ function renderMessages(visibleCount) {
     els.message.hidden = false;
     els.message.textContent = 'Ничего не найдено. Сбросьте фильтры.';
     els.reset.hidden = false;
+    return;
+  }
+
+  if (state.lastDeleted) {
+    els.message.hidden = false;
+    els.message.textContent = `Удалён «${state.lastDeleted.project.title}». Можно отменить.`;
     return;
   }
 

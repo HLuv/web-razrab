@@ -3,6 +3,7 @@ import {
   addProject,
   changeStatus,
   removeProject,
+  undoLastDeletion,
   setProjects,
   setPhase,
   setWarning,
@@ -24,6 +25,7 @@ const els = {
   add: document.getElementById('add'),
   retry: document.getElementById('retry'),
   reset: document.getElementById('reset'),
+  undo: document.getElementById('undo'),
   projects: document.getElementById('projects'),
   theme: document.getElementById('theme'),
   dialog: document.getElementById('dialog'),
@@ -172,6 +174,14 @@ function bindEvents() {
 
   els.retry.addEventListener('click', () => {
     loadProjects();
+  });
+
+  els.undo.addEventListener('click', () => {
+    if (!undoLastDeletion()) return;
+    persist();
+    setPhase('success');
+    render();
+    els.undo.focus();
   });
 
   els.add.addEventListener('click', openDialog);
