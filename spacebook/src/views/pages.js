@@ -1,10 +1,10 @@
 import {api} from '../services/api.js';
-import {navigate, setDocumentTitle, focusApp} from '../router.js';
+import {setDocumentTitle, focusApp} from '../router.js';
+import {renderBooking} from './booking.js';
 import {
   home,
   catalog,
   detail,
-  booking,
   confirmation,
   history,
   notFound,
@@ -107,60 +107,6 @@ export async function renderDetail({id}) {
   focusApp();
 }
 
-export async function renderBookingStub({id, step}) {
-  const app = appRoot();
-  app.innerHTML = booking;
-  setDocumentTitle(`Бронирование · шаг ${step}`);
-  const form = app.querySelector('#booking-form');
-  const stepContent = app.querySelector('#step-content');
-  const summary = app.querySelector('#summary');
-  const total = app.querySelector('#total');
-  const formError = app.querySelector('#form-error');
-
-  app.querySelectorAll('.steps [data-step]').forEach((item) => {
-    if (Number(item.dataset.step) === step) item.setAttribute('aria-current', 'step');
-    else item.removeAttribute('aria-current');
-  });
-
-  stepContent.innerHTML = `<p class="notice">Мастер бронирования для помещения № ${id}, шаг ${step}. Логика шагов и черновик — следующий этап.</p><p><a data-route href="/spaces/${id}">Вернуться к карточке</a></p>`;
-  summary.textContent = 'Расчёт появится после реализации доменной логики.';
-  total.textContent = '— ₽';
-  formError.textContent = '';
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    formError.textContent = 'Шаги мастера будут доступны на следующем этапе.';
-  });
-
-  app.querySelector('#prev-step').addEventListener('click', () => {
-    if (step > 1) navigate(`/booking/${id}/${step - 1}`);
-    else navigate(`/spaces/${id}`);
-  });
-
-  app.querySelector('#cancel-draft').addEventListener('click', () => {
-    navigate('/spaces');
-  });
-
-  try {
-    const space = await api.space(id);
-    summary.replaceChildren();
-    const title = document.createElement('p');
-    title.textContent = space.name;
-    const rate = document.createElement('p');
-    rate.className = 'muted';
-    rate.textContent = `${space.hourlyRate} ₽ / час`;
-    summary.append(title, rate);
-    setDocumentTitle(`${space.name} · шаг ${step}`);
-  } catch (error) {
-    if (error.status === 404) {
-      await renderNotFound();
-      return;
-    }
-    formError.textContent = 'Не удалось загрузить помещение.';
-  }
-  focusApp();
-}
-
 export async function renderConfirmationStub({id}) {
   const app = appRoot();
   app.innerHTML = confirmation;
@@ -195,7 +141,7 @@ export async function renderRoute(route) {
     case 'detail':
       return renderDetail(route.params);
     case 'booking':
-      return renderBookingStub(route.params);
+      return renderBooking(route.params);
     case 'confirmation':
       return renderConfirmationStub(route.params);
     case 'history':
