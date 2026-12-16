@@ -10,6 +10,33 @@ import {
 } from '../state/draft.js';
 import {booking, step1, step2, step3, step4, notFound} from './templates.js';
 
+function bookingPayload(draft) {
+  return {
+    spaceId: draft.spaceId,
+    date: draft.date,
+    startHour: draft.startHour,
+    hours: draft.hours,
+    people: draft.people,
+    serviceIds: [...draft.serviceIds],
+  };
+}
+
+function formatInterval(b) {
+  return `${b.startHour}:00–${b.startHour + b.hours}:00`;
+}
+
+/** First free contiguous block of `hours` within open..close that does not overlap bookings. */
+function suggestFreeStart(bookings, hours, openHour = 9, closeHour = 20) {
+  for (let start = openHour; start + hours <= closeHour; start += 1) {
+    const end = start + hours;
+    const conflict = bookings.some(
+      (b) => start < b.startHour + b.hours && b.startHour < end,
+    );
+    if (!conflict) return start;
+  }
+  return null;
+}
+
 const TYPE_LABELS = {
   desk: 'Рабочее место',
   meeting: 'Переговорная',
@@ -301,9 +328,71 @@ export async function renderBooking({id, step}) {
       return;
     }
 
-    // Confirmation POST — next practice stage.
-    formError.textContent = 'Отправка бронирования на сервер будет на следующем этапе. Черновик сохранён.';
+    const full = validateStep(3, draft, room, meta, tariffs);
+    if (!full.valid) {
+      formError.textContent = Object.values(full.errors)[0] || 'Проверьте данные';
+      navigate(`/booking/${room.id}/${resolveGuardStep(draft, room, meta, tariffs)}`, {replace: true});
+      return;
+    }
+
+    if (nextBtn.disabled) return;
+    nextBtn.disabled = true;
+    const previousLabel = nextBtn.textContent;
+    nextBtn.textContent = 'Отправка…';
+
+    try {
+      const created = await api.createBooking(bookingPayload(draft));
+      resetDraft();
+      navigate(`/confirmation/${created.id}`);
+    } catch (error) {
+      saveDraft(draft);
+
+      if (error.status === 409) {
+        let busyText = error.message || 'Помещение уже занято на выбранное время';
+        try {
+          const busy = await api.bookings({spaceId: room.id, date: draft.date});
+          const intervals = busy.map(formatInterval).join(', ') || 'нет данных';
+          const suggestion = suggestFreeStart(busy, draft.hours, tariffs.openHour, tariffs.closeHour);
+          busyText = `${error.message} Занято: ${intervals}.`;
+          if (suggestion !== null) {
+            draft.startHour = suggestion;
+            saveDraft(draft);
+            busyText += ` Предложено свободное начало: ${suggestion}:00.`;
+          }
+          sessionStorage.setItem('spacebook:lastConflict', busyText);
+        } catch {
+          sessionStorage.setItem('spacebook:lastConflict', busyText);
+        }
+        navigate(`/booking/${room.id}/2`, {replace: true});
+        return;
+      }
+
+      if (error.status === 422) {
+        formError.textContent = error.message || 'Сервер отклонил данные';
+        const target = resolveGuardStep(draft, room, meta, tariffs);
+        if (target !== 4) {
+          sessionStorage.setItem('spacebook:lastConflict', formError.textContent);
+          navigate(`/booking/${room.id}/${target}`, {replace: true});
+        }
+        return;
+      }
+
+      formError.textContent = error.message
+        ? `${error.message} Черновик сохранён. Если ответ мог потеряться, проверьте «Мои бронирования».`
+        : 'Сеть недоступна. Черновик сохранён — повторите позже или проверьте историю.';
+    } finally {
+      if (document.body.contains(nextBtn)) {
+        nextBtn.disabled = false;
+        nextBtn.textContent = previousLabel;
+      }
+    }
   });
+
+  const conflictNote = sessionStorage.getItem('spacebook:lastConflict');
+  if (conflictNote && step === 2) {
+    formError.textContent = conflictNote;
+    sessionStorage.removeItem('spacebook:lastConflict');
+  }
 
   focusApp();
 }

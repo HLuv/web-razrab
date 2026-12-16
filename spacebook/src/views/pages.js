@@ -107,21 +107,97 @@ export async function renderDetail({id}) {
   focusApp();
 }
 
-export async function renderConfirmationStub({id}) {
+export async function renderConfirmation({id}) {
   const app = appRoot();
   app.innerHTML = confirmation;
   setDocumentTitle('Подтверждение');
   const box = app.querySelector('#booking-result');
-  box.textContent = `Экран подтверждения для брони № ${id} будет заполнен после POST /api/bookings.`;
+  box.textContent = 'Загрузка бронирования…';
+
+  try {
+    const [entry, spaces, services] = await Promise.all([
+      api.booking(id),
+      api.spaces(),
+      api.services(),
+    ]);
+    const space = spaces.find((item) => item.id === entry.spaceId);
+    const serviceNames = services
+      .filter((service) => entry.serviceIds.includes(service.id))
+      .map((service) => service.name);
+
+    box.replaceChildren();
+    const lines = [
+      `Номер брони: ${entry.id}`,
+      `Помещение: ${space?.name || entry.spaceId}`,
+      `Дата: ${entry.date}`,
+      `Время: ${entry.startHour}:00–${entry.startHour + entry.hours}:00`,
+      `Участники: ${entry.people}`,
+      `Услуги: ${serviceNames.length ? serviceNames.join(', ') : 'нет'}`,
+      `Итого: ${entry.total} ₽`,
+    ];
+    for (const line of lines) {
+      const p = document.createElement('p');
+      p.textContent = line;
+      box.append(p);
+    }
+    setDocumentTitle(`Бронь № ${entry.id}`);
+  } catch (error) {
+    box.replaceChildren();
+    const p = document.createElement('p');
+    p.className = 'error';
+    p.setAttribute('role', 'alert');
+    p.textContent = error.status === 404
+      ? 'Бронирование не найдено. Возможно, сервер был перезапущен.'
+      : 'Не удалось загрузить подтверждение.';
+    box.append(p);
+  }
   focusApp();
 }
 
-export async function renderHistoryStub() {
+export async function renderHistory() {
   const app = appRoot();
   app.innerHTML = history;
   setDocumentTitle('Мои бронирования');
   const list = app.querySelector('#bookings-list');
-  list.innerHTML = '<p class="muted">История стенда появится после создания броней (seed:false).</p>';
+  list.innerHTML = '<p class="muted">Загрузка…</p>';
+
+  try {
+    const [entries, spaces] = await Promise.all([api.bookings(), api.spaces()]);
+    const mine = entries.filter((entry) => entry.seed === false);
+    list.replaceChildren();
+
+    if (mine.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'muted';
+      empty.textContent = 'Пока нет бронирований, созданных на этом стенде.';
+      list.append(empty);
+      focusApp();
+      return;
+    }
+
+    for (const entry of mine) {
+      const space = spaces.find((item) => item.id === entry.spaceId);
+      const article = document.createElement('article');
+      article.className = 'space-card stack';
+      const title = document.createElement('h2');
+      title.textContent = space?.name || `Помещение ${entry.spaceId}`;
+      const when = document.createElement('p');
+      when.className = 'muted';
+      when.textContent = `${entry.date}, ${entry.startHour}:00–${entry.startHour + entry.hours}:00 · ${entry.people} чел.`;
+      const price = document.createElement('p');
+      price.className = 'price';
+      price.textContent = `${entry.total} ₽`;
+      const link = document.createElement('a');
+      link.className = 'button';
+      link.dataset.route = '';
+      link.href = `/confirmation/${entry.id}`;
+      link.textContent = 'Открыть';
+      article.append(title, when, price, link);
+      list.append(article);
+    }
+  } catch {
+    list.innerHTML = '<p class="error" role="alert">Не удалось загрузить историю.</p>';
+  }
   focusApp();
 }
 
@@ -143,9 +219,9 @@ export async function renderRoute(route) {
     case 'booking':
       return renderBooking(route.params);
     case 'confirmation':
-      return renderConfirmationStub(route.params);
+      return renderConfirmation(route.params);
     case 'history':
-      return renderHistoryStub();
+      return renderHistory();
     default:
       return renderNotFound();
   }
