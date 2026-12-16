@@ -1,6 +1,6 @@
-const KEY = 'project-hub:v1';
-
 import {normalizeProjects} from './state.js';
+
+const KEY = 'project-hub:v1';
 
 function isValidTheme(theme) {
   return theme === 'dark' || theme === 'light' || theme === null;

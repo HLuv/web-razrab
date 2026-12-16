@@ -1,3 +1,35 @@
-:root { color-scheme: light; --bg:#f4f6f8; --surface:#fff; --text:#172b40; --border:#cbd5df; --accent:#315c70; --on-accent:#fff; --space:16px; --radius:12px; }
-:root[data-theme="dark"] {color-scheme:dark; --bg:#14202d; --surface:#233447; --text:#f1f5f9; --border:#64748b; --accent:#9ec8de; --on-accent:#14202d;}
-/* TODO: adapt tokens from previous practice. */
+:root {
+  color-scheme: light;
+  --bg: #f4f6f8;
+  --surface: #fff;
+  --text: #172b40;
+  --muted: #5b6b7c;
+  --border: #cbd5df;
+  --accent: #315c70;
+  --on-accent: #fff;
+  --danger: #b42318;
+  --danger-bg: #fef3f2;
+  --warning: #854d0e;
+  --warning-bg: #fffbeb;
+  --track: #e6edf3;
+  --space: 16px;
+  --radius: 12px;
+  --shadow: 0 10px 24px rgb(23 43 64 / 0.08);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14202d;
+  --surface: #233447;
+  --text: #f1f5f9;
+  --muted: #b6c2d0;
+  --border: #64748b;
+  --accent: #9ec8de;
+  --on-accent: #14202d;
+  --danger: #fda29b;
+  --danger-bg: #4a1d1d;
+  --warning: #fde68a;
+  --warning-bg: #3f2e14;
+  --track: #1c2b3b;
+  --shadow: 0 10px 24px rgb(0 0 0 / 0.28);
+}

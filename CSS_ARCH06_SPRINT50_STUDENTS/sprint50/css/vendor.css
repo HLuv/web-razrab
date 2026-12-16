@@ -1,0 +1,9 @@
+/* Внешний CSS поставщика. НЕ ИЗМЕНЯТЬ и НЕ УДАЛЯТЬ. */
+.ui-button { border-radius: 0; background: #a1a7b0; color: #151d27; }
+.ui-tag { border-radius: 0; background: #c8cdd6; color: #222b33; }
+.ui-alert p { font-size: .65rem; }
+.vendor-widget { background: #eaf0f5; color: #202e40; border: 1px solid #b5c0ca; padding: 1rem; max-width: 38rem; }
+.vendor-widget p { font-size: .85rem; margin-block: .7rem; }
+.vendor-flag { display: inline-block; background: #f7d7da; color: #801a2e; font: 700 .75rem/1.3 system-ui, sans-serif; padding: .3rem .55rem; border-radius: 3px; }
+.vendor-action { border: 1px solid #8295aa; background: #d4dfec; color: #202e40; padding: .55rem .9rem; font: 600 .85rem/1.2 system-ui, sans-serif; border-radius: 3px; }
+.vendor-action:hover { background: #c3d0e1; }

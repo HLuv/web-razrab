@@ -1,1 +1,240 @@
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif} header,main{max-width:1200px;margin:auto;padding:var(--space)} header{display:flex;justify-content:space-between;align-items:center} .stats,.projects,.toolbar{display:grid;gap:var(--space);margin-block:var(--space)} .stats>div,.project{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:var(--space);min-width:0;overflow-wrap:anywhere} .stats strong{display:block;font-size:1.5rem} button,input,select,textarea{font:inherit;max-width:100%;padding:8px;border:1px solid var(--border);border-radius:6px} button{cursor:pointer;background:var(--accent);color:var(--on-accent)} label{display:grid;gap:4px} dialog{max-width:min(480px,90vw);background:var(--surface);color:var(--text);border:1px solid var(--border)} :focus-visible{outline:3px solid var(--accent);outline-offset:3px} [hidden]{display:none!important} /* TODO: desktop grid, responsive toolbar, component states, dialog spacing. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+header,
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: var(--space);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space);
+}
+
+h1 {
+  margin: 0 0 var(--space);
+  font-size: clamp(1.6rem, 2vw + 1rem, 2rem);
+}
+
+.stats,
+.projects,
+.toolbar {
+  display: grid;
+  gap: var(--space);
+  margin-block: var(--space);
+}
+
+.stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stats > div,
+.project {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  box-shadow: var(--shadow);
+}
+
+.stats > div {
+  display: grid;
+  gap: 4px;
+}
+
+.stats strong {
+  display: block;
+  font-size: 1.5rem;
+}
+
+.toolbar {
+  grid-template-columns: 1fr;
+  align-items: end;
+}
+
+.toolbar label {
+  min-width: 0;
+}
+
+.projects {
+  grid-template-columns: 1fr;
+}
+
+.project {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.project h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.project p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.project label {
+  gap: 6px;
+}
+
+.project progress {
+  width: 100%;
+  height: 10px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--track);
+}
+
+.project progress::-webkit-progress-bar {
+  background: var(--track);
+  border-radius: 999px;
+}
+
+.project progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.project progress::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.percent {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+button {
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: transparent;
+}
+
+button.danger,
+.project button[data-action="delete"] {
+  width: fit-content;
+  background: transparent;
+  color: var(--danger);
+  border: 0;
+  padding-inline: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+label {
+  display: grid;
+  gap: 4px;
+}
+
+#message,
+.warning {
+  margin: var(--space) 0 0;
+}
+
+.warning {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid var(--border);
+}
+
+#form-error:empty {
+  display: none;
+}
+
+#form-error {
+  color: var(--danger);
+  background: var(--danger-bg);
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+dialog {
+  max-width: min(480px, 90vw);
+  width: 100%;
+  padding: 20px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+dialog::backdrop {
+  background: rgb(15 23 42 / 0.45);
+}
+
+dialog form {
+  display: grid;
+  gap: 12px;
+}
+
+dialog form > div,
+dialog .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (min-width: 640px) {
+  .toolbar {
+    grid-template-columns: minmax(0, 2fr) minmax(160px, 1fr) auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .projects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

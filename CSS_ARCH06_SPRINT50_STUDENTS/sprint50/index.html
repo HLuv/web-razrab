@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas UI — инцидент на 50 минут</title>
+  <link rel="stylesheet" href="./css/entry.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand"><span class="brand-mark">A</span><span>Atlas UI <small>Дополнительный кейс № 6</small></span></div>
+      <button class="ui-button ui-button--secondary" type="button" id="theme-toggle" aria-pressed="false">🌙 Тёмная тема</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <span class="eyebrow">CSS INCIDENT / 50 MINUTES</span>
+      <h1>Карточки инцидентов после подключения внешнего CSS</h1>
+      <p>В интерфейс добавили стили подрядчика. Проверьте, почему сломались компоненты, и верните архитектурную изоляцию.</p>
+    </div>
+
+    <section class="incident-grid" aria-label="Карточки инцидентов">
+      <article class="incident-card" data-case="critical">
+        <div class="incident-card__head">
+          <span class="ui-tag ui-tag--danger">P1 · Критический</span>
+          <span class="incident-card__id">INC-502</span>
+        </div>
+        <h2 class="incident-card__title">auth-service-provider-connection-very-long-unbroken-identifier-2026</h2>
+        <p class="incident-card__description">Сервис авторизации недоступен. Поддержка должна увидеть приоритет и быстро перейти к карточке.</p>
+        <div class="ui-alert ui-alert--warning" role="status">
+          <strong>Диагностика</strong>
+          <p>Вложенное уведомление должно сохранять свой собственный стиль текста.</p>
+        </div>
+        <div class="incident-card__actions">
+          <button class="ui-button ui-button--danger" type="button" data-action="INC-502">Открыть инцидент</button>
+          <button class="ui-button ui-button--secondary" type="button" disabled>Назначить ответственного</button>
+        </div>
+      </article>
+
+      <article class="incident-card" data-case="normal">
+        <div class="incident-card__head">
+          <span class="ui-tag ui-tag--success">P3 · Стабильно</span>
+          <span class="incident-card__id">INC-503</span>
+        </div>
+        <h2 class="incident-card__title">Проверка очереди событий</h2>
+        <p class="incident-card__description">Инцидент не требует срочного вмешательства. Его оформление не должно копировать критическую карточку.</p>
+        <div class="incident-card__actions">
+          <button class="ui-button ui-button--primary" type="button" data-action="INC-503">Открыть задачу</button>
+          <button class="ui-button ui-button--secondary" type="button" disabled>В архиве</button>
+        </div>
+      </article>
+    </section>
+
+    <p id="action-feedback" class="feedback" role="status" aria-live="polite">Выберите доступную кнопку и проверьте клавиатурную навигацию.</p>
+
+    <section class="vendor-zone" aria-labelledby="vendor-heading">
+      <span class="eyebrow">СТОРОННИЙ ВИДЖЕТ — ЕГО УДАЛЯТЬ НЕЛЬЗЯ</span>
+      <h2 id="vendor-heading">Панель интегратора</h2>
+      <div class="vendor-widget">
+        <span class="vendor-flag is-danger">Приоритет подрядчика</span>
+        <p>Внешний виджет должен сохранить собственное оформление и работу своей кнопки.</p>
+        <button class="vendor-action" type="button" id="vendor-action">Открыть внешний раздел</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
