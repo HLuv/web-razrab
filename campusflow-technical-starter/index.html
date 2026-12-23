@@ -6,33 +6,13 @@
     <meta name="theme-color" content="#f5f5f0" />
     <meta name="description" content="CampusFlow — каталог студенческих мероприятий." />
     <title>CampusFlow — события кампуса</title>
-    <style>
-      [hidden] { display: none !important; }
-      .catalog-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin:18px 0 22px; }
-      .catalog-controls label, .form-field { display:flex; flex-direction:column; gap:7px; }
-      .catalog-controls input, .catalog-controls select, .form-field input, .form-field select, .form-field textarea { box-sizing:border-box; width:100%; padding:11px 12px; border:1px solid #d8d8d0; border-radius:8px; background:#fff; font:inherit; }
-      .filter-check, .consent-field { display:flex; align-items:center; gap:9px; }
-      .event-card-actions, .detail-actions, .pagination, .tab-list { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
-      .small-button, .tab-button { padding:9px 12px; border:1px solid #d8d8d0; border-radius:8px; background:#fff; color:inherit; font:inherit; cursor:pointer; }
-      .small-button[aria-pressed="true"], .tab-button[aria-selected="true"] { background:#202820; color:#fff; border-color:#202820; }
-      .pagination { justify-content:center; margin:22px 0; }
-      .pagination button:disabled { opacity:.45; cursor:not-allowed; }
-      .empty-state, .field-error, .form-status { color:#9b332b; margin:8px 0; }
-      .field-error { font-size:.9rem; }
-      .form-status { color:#315f3a; }
-      .event-side { display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
-      .button:disabled { opacity:.55; cursor:not-allowed; }
-      .tab-panel { padding:12px 0; }
-      .speaker-list, .program-list { padding-left:20px; }
-      .favorite-mark { font-size:1.1rem; }
-      @media (max-width:600px) { .event-card { gap:14px; } .event-side { grid-column:1/-1; flex-direction:row; align-items:center; flex-wrap:wrap; } }
-    </style>
   </head>
   <body>
     <div class="app-shell">
       <header class="site-header">
         <a class="brand" href="#catalog" aria-label="CampusFlow — на главную">
-          <span class="brand-mark" aria-hidden="true">cf</span><span>campusflow</span>
+          <span class="brand-mark" aria-hidden="true">cf</span>
+          <span>campusflow</span>
         </a>
         <nav class="main-nav" aria-label="Основная навигация">
           <a class="nav-link nav-link--active" href="#catalog">События</a>
@@ -40,66 +20,326 @@
         </nav>
       </header>
 
-      <main id="catalog-screen" class="page-content">
-        <section class="intro" aria-labelledby="page-title">
-          <p class="eyebrow">Жизнь кампуса · осенний семестр</p>
-          <div class="intro-row"><div>
-            <h1 id="page-title">Найди своё<br /><span>следующее событие.</span></h1>
-            <p class="intro-copy">Лекции, встречи и практикумы — всё, что происходит рядом.</p>
-          </div><div class="date-note" aria-label="Подборка мероприятий"><span class="date-note__number" id="event-count">4</span><span class="date-note__text">мероприятия<br />в подборке</span></div></div>
-        </section>
-        <section class="results" aria-label="Каталог мероприятий">
-          <div class="results-toolbar"><div><p class="eyebrow">Подборка кампуса</p><h2>Ближайшие события</h2></div></div>
-          <div class="catalog-controls">
-            <label>Поиск по названию или описанию<input id="search-input" type="search" placeholder="Например, карьера" /></label>
-            <label>Тематический фильтр<select id="category-filter"><option value="all">Все темы</option></select></label>
-            <label>Сортировка<select id="sort-select"><option value="date-asc">Сначала ближайшие</option><option value="date-desc">Сначала поздние</option><option value="title-asc">По названию (А—Я)</option><option value="seats-desc">Больше свободных мест</option></select></label>
-            <label class="filter-check"><input id="favorites-only" type="checkbox" /> Только избранное</label>
+      <main id="app-main" class="page-content">
+        <section id="catalog-screen" class="screen" aria-labelledby="page-title">
+          <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">Жизнь кампуса · осенний семестр</p>
+            <div class="intro-row">
+              <div>
+                <h1 id="page-title">
+                  Найди своё<br />
+                  <span>следующее событие.</span>
+                </h1>
+                <p class="intro-copy">
+                  Лекции, встречи и практикумы — всё, что происходит рядом.
+                </p>
+              </div>
+              <div class="date-note" aria-label="Подборка мероприятий">
+                <span class="date-note__number" id="event-count">4</span>
+                <span class="date-note__text">мероприятия<br />в подборке</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="catalog-layout">
+            <aside class="filters" aria-labelledby="filters-title">
+              <div class="section-heading">
+                <h2 id="filters-title">Фильтры</h2>
+                <button id="reset-filters" class="text-button" type="button">
+                  Сбросить
+                </button>
+              </div>
+              <form id="catalog-filters" class="catalog-filters">
+                <label class="form-field" for="search-input">
+                  Поиск по названию или описанию
+                  <input
+                    id="search-input"
+                    type="search"
+                    name="query"
+                    placeholder="Например, карьера"
+                  />
+                </label>
+                <fieldset class="filter-group">
+                  <legend>Тема</legend>
+                  <label class="form-field" for="category-filter">
+                    Направление
+                    <select id="category-filter" name="category">
+                      <option value="all">Все темы</option>
+                    </select>
+                  </label>
+                </fieldset>
+                <label class="filter-check" for="favorites-only">
+                  <input id="favorites-only" name="favorites" type="checkbox" />
+                  Только избранное
+                </label>
+              </form>
+            </aside>
+
+            <section class="results" aria-labelledby="results-title">
+              <div class="results-toolbar">
+                <div>
+                  <p class="eyebrow">Подборка кампуса</p>
+                  <h2 id="results-title">Ближайшие события</h2>
+                </div>
+                <label class="form-field sort-control" for="sort-select">
+                  Сортировка
+                  <select id="sort-select" name="sort">
+                    <option value="date-asc">Сначала ближайшие</option>
+                    <option value="date-desc">Сначала поздние</option>
+                    <option value="title-asc">По названию (А—Я)</option>
+                    <option value="seats-desc">Больше свободных мест</option>
+                  </select>
+                </label>
+              </div>
+              <div id="event-list" class="event-list" aria-live="polite"></div>
+              <p id="empty-state" class="empty-state" hidden>
+                Ничего не найдено. Измени запрос или сбрось фильтры.
+              </p>
+              <nav class="pagination" aria-label="Страницы каталога">
+                <button id="prev-page" class="small-button" type="button">← Назад</button>
+                <span id="page-indicator" aria-live="polite">Страница 1</span>
+                <button id="next-page" class="small-button" type="button">
+                  Вперёд →
+                </button>
+              </nav>
+            </section>
           </div>
-          <div id="event-list" class="event-list" aria-live="polite"></div>
-          <p id="empty-state" class="empty-state" hidden>Ничего не найдено. Измени запрос или фильтры.</p>
-          <div class="pagination"><button id="prev-page" class="small-button" type="button">← Назад</button><span id="page-indicator" aria-live="polite">Страница 1</span><button id="next-page" class="small-button" type="button">Вперёд →</button></div>
+        </section>
+
+        <section id="detail-screen" class="screen" hidden aria-labelledby="detail-title">
+          <a class="back-link" href="#catalog">← Вернуться к событиям</a>
+          <article class="detail-panel">
+            <p id="detail-category" class="eyebrow">Категория</p>
+            <h1 id="detail-title">Название мероприятия</h1>
+            <div class="detail-actions">
+              <button
+                id="detail-favorite"
+                class="small-button"
+                type="button"
+                aria-pressed="false"
+              >
+                ☆ В избранное
+              </button>
+            </div>
+            <div class="detail-facts">
+              <p>
+                <strong>Дата и время</strong>
+                <span id="detail-date"></span>
+              </p>
+              <p>
+                <strong>Место</strong>
+                <span id="detail-location"></span>
+              </p>
+              <p>
+                <strong>Организатор</strong>
+                <span id="detail-organizer"></span>
+              </p>
+            </div>
+            <p id="detail-seats" class="event-meta"></p>
+            <div class="tab-list" role="tablist" aria-label="Информация о мероприятии">
+              <button
+                class="tab-button"
+                type="button"
+                role="tab"
+                id="tab-description"
+                aria-controls="panel-description"
+                aria-selected="true"
+                data-tab="description"
+              >
+                Описание
+              </button>
+              <button
+                class="tab-button"
+                type="button"
+                role="tab"
+                id="tab-program"
+                aria-controls="panel-program"
+                aria-selected="false"
+                data-tab="program"
+              >
+                Программа
+              </button>
+              <button
+                class="tab-button"
+                type="button"
+                role="tab"
+                id="tab-speakers"
+                aria-controls="panel-speakers"
+                aria-selected="false"
+                data-tab="speakers"
+              >
+                Спикеры
+              </button>
+            </div>
+            <section
+              id="panel-description"
+              class="tab-panel"
+              role="tabpanel"
+              aria-labelledby="tab-description"
+            >
+              <p id="detail-description" class="detail-description"></p>
+            </section>
+            <section
+              id="panel-program"
+              class="tab-panel"
+              role="tabpanel"
+              aria-labelledby="tab-program"
+              hidden
+            >
+              <ul id="detail-program" class="program-list"></ul>
+            </section>
+            <section
+              id="panel-speakers"
+              class="tab-panel"
+              role="tabpanel"
+              aria-labelledby="tab-speakers"
+              hidden
+            >
+              <ul id="detail-speakers" class="speaker-list"></ul>
+            </section>
+            <div class="detail-actions">
+              <a
+                id="register-button"
+                class="button button--dark"
+                href="#register-prototype"
+              >
+                Записаться
+              </a>
+              <a class="button button--light" href="#catalog">К каталогу</a>
+            </div>
+          </article>
+        </section>
+
+        <section
+          id="registration-screen"
+          class="screen"
+          hidden
+          aria-labelledby="registration-title"
+        >
+          <a class="back-link" id="registration-back" href="#catalog">
+            ← Вернуться к событию
+          </a>
+          <section class="form-panel" aria-labelledby="registration-title">
+            <p class="eyebrow">Твой следующий шаг</p>
+            <h1 id="registration-title">Регистрация</h1>
+            <p id="registration-event-name" class="form-event-name"></p>
+            <form id="registration-form" class="registration-form" novalidate>
+              <fieldset class="form-fieldset">
+                <legend>Данные участника</legend>
+                <label class="form-field" for="full-name">
+                  Имя и фамилия
+                  <input
+                    id="full-name"
+                    name="fullName"
+                    autocomplete="name"
+                    required
+                    aria-describedby="name-error"
+                  />
+                  <span id="name-error" class="field-error" hidden>
+                    Введи имя и фамилию.
+                  </span>
+                </label>
+                <label class="form-field" for="email">
+                  Электронная почта
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                    aria-describedby="email-error"
+                  />
+                  <span id="email-error" class="field-error" hidden>
+                    Введи корректный адрес электронной почты.
+                  </span>
+                </label>
+                <label class="form-field" for="group">
+                  Группа или команда
+                  <input id="group" name="group" />
+                </label>
+                <label class="form-field" for="format">
+                  Формат участия
+                  <select
+                    id="format"
+                    name="format"
+                    required
+                    aria-describedby="format-error"
+                  >
+                    <option value="">Выбери формат</option>
+                    <option value="Очно">Очно</option>
+                    <option value="Онлайн">Онлайн</option>
+                  </select>
+                  <span id="format-error" class="field-error" hidden>
+                    Выбери формат участия.
+                  </span>
+                </label>
+                <label class="form-field" for="comment">
+                  Комментарий (необязательно)
+                  <textarea id="comment" name="comment" rows="3"></textarea>
+                </label>
+                <label class="consent-field" for="consent">
+                  <input
+                    id="consent"
+                    name="consent"
+                    type="checkbox"
+                    required
+                    aria-describedby="consent-error"
+                  />
+                  <span>Я согласен(на) с правилами участия.</span>
+                </label>
+                <span id="consent-error" class="field-error" hidden>
+                  Нужно согласие с правилами участия.
+                </span>
+              </fieldset>
+              <p id="registration-status" class="form-status" role="status" hidden></p>
+              <button id="submit-registration" class="button button--dark" type="submit">
+                Подтвердить регистрацию
+              </button>
+            </form>
+          </section>
+        </section>
+
+        <section
+          id="success-screen"
+          class="screen"
+          hidden
+          aria-labelledby="success-title"
+        >
+          <section class="detail-panel">
+            <p class="eyebrow">Готово</p>
+            <h1 id="success-title">Ты зарегистрирован(а)!</h1>
+            <p id="success-event-name" class="detail-description">
+              Регистрация подтверждена.
+            </p>
+            <div class="detail-actions">
+              <a class="button button--dark" href="#my-events">Мои события</a>
+              <a class="button button--light" href="#catalog"> Вернуться в каталог </a>
+            </div>
+          </section>
+        </section>
+
+        <section
+          id="my-events-screen"
+          class="screen"
+          hidden
+          aria-labelledby="my-events-title"
+        >
+          <a class="back-link" href="#catalog">← Вернуться к событиям</a>
+          <section class="detail-panel" aria-labelledby="my-events-title">
+            <p class="eyebrow">Твой кампус</p>
+            <h1 id="my-events-title">Мои события</h1>
+            <div id="my-events-content"></div>
+            <a class="button button--dark button-link" href="#catalog">
+              Посмотреть мероприятия
+            </a>
+          </section>
         </section>
       </main>
 
-      <main id="detail-screen" class="page-content" hidden>
-        <a class="back-link" href="#catalog">← Вернуться к событиям</a>
-        <article class="detail-panel">
-          <p id="detail-category" class="eyebrow">Категория</p><h1 id="detail-title">Название мероприятия</h1>
-          <div class="detail-actions"><button id="detail-favorite" class="small-button" type="button" aria-pressed="false">☆ В избранное</button></div>
-          <div class="detail-facts"><p><strong>Дата и время</strong><span id="detail-date"></span></p><p><strong>Место</strong><span id="detail-location"></span></p><p><strong>Организатор</strong><span id="detail-organizer"></span></p></div>
-          <p id="detail-seats" class="event-meta"></p>
-          <div class="tab-list" role="tablist" aria-label="Информация о мероприятии">
-            <button class="tab-button" type="button" role="tab" id="tab-description" aria-controls="panel-description" aria-selected="true" data-tab="description">Описание</button>
-            <button class="tab-button" type="button" role="tab" id="tab-program" aria-controls="panel-program" aria-selected="false" data-tab="program">Программа</button>
-            <button class="tab-button" type="button" role="tab" id="tab-speakers" aria-controls="panel-speakers" aria-selected="false" data-tab="speakers">Спикеры</button>
-          </div>
-          <section id="panel-description" class="tab-panel" role="tabpanel" aria-labelledby="tab-description"><p id="detail-description" class="detail-description"></p></section>
-          <section id="panel-program" class="tab-panel" role="tabpanel" aria-labelledby="tab-program" hidden><ul id="detail-program" class="program-list"></ul></section>
-          <section id="panel-speakers" class="tab-panel" role="tabpanel" aria-labelledby="tab-speakers" hidden><ul id="detail-speakers" class="speaker-list"></ul></section>
-          <div class="detail-actions"><a id="register-button" class="button button--dark" href="#register-prototype">Записаться</a><a class="button button--light" href="#catalog">К каталогу</a></div>
-        </article>
-      </main>
-
-      <main id="registration-screen" class="page-content" hidden>
-        <a class="back-link" id="registration-back" href="#catalog">← Вернуться к событию</a>
-        <section class="form-panel" aria-labelledby="registration-title"><p class="eyebrow">Твой следующий шаг</p><h1 id="registration-title">Регистрация</h1><p id="registration-event-name" class="form-event-name"></p>
-          <form id="registration-form" class="registration-form" novalidate>
-            <label class="form-field">Имя и фамилия<input name="fullName" autocomplete="name" required /></label>
-            <label class="form-field">Электронная почта<input name="email" type="email" autocomplete="email" required aria-describedby="email-error" /><span id="email-error" class="field-error" hidden>Введи корректный адрес электронной почты.</span></label>
-            <label class="form-field">Группа или команда<input name="group" /></label>
-            <label class="form-field">Формат участия<select name="format" required><option value="">Выбери формат</option><option value="Очно">Очно</option><option value="Онлайн">Онлайн</option></select></label>
-            <label class="form-field">Комментарий (необязательно)<textarea name="comment" rows="3"></textarea></label>
-            <label class="consent-field"><input name="consent" type="checkbox" required /><span>Я согласен(на) с правилами участия.</span></label>
-            <p id="registration-status" class="form-status" role="status" hidden></p>
-            <button id="submit-registration" class="button button--dark" type="submit">Подтвердить регистрацию</button>
-          </form>
-        </section>
-      </main>
-
-      <main id="success-screen" class="page-content" hidden><section class="detail-panel"><p class="eyebrow">Готово</p><h1>Ты зарегистрирован(а)!</h1><p id="success-event-name" class="detail-description">Регистрация подтверждена.</p><div class="detail-actions"><a class="button button--dark" href="#my-events">Мои события</a><a class="button button--light" href="#catalog">Вернуться в каталог</a></div></section></main>
-      <main id="my-events-screen" class="page-content" hidden><a class="back-link" href="#catalog">← Вернуться к событиям</a><section class="detail-panel" aria-labelledby="my-events-title"><p class="eyebrow">Твой кампус</p><h1 id="my-events-title">Мои события</h1><div id="my-events-content"></div><a class="button button--dark button-link" href="#catalog">Посмотреть мероприятия</a></section></main>
-      <footer class="site-footer"><span>CampusFlow / учебный проект</span><span>Собирай опыт, а не только расписание.</span></footer>
+      <footer class="site-footer">
+        <span>CampusFlow / учебный проект</span>
+        <span>Собирай опыт, а не только расписание.</span>
+      </footer>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>
